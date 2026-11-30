@@ -1,7 +1,7 @@
 \chapter{PROPOSTA DO STDI}
 \label{ch:stdi}
 
-O STDI descreve o afastamento entre versões de um texto e permite examinar separadamente as dimensões da mudança. Seu cálculo utiliza as representações estruturadas e as estimativas afetivas descritas nas Seções \ref{sec:metodos-extracao} e \ref{sec:metodos-vad}. Este capítulo define o índice, apresenta os caminhos Cluster e LLM e descreve sua combinação no modo Dual.
+O STDI mede o afastamento entre versões de um texto e permite examinar separadamente as dimensões da mudança. Seu cálculo utiliza as representações estruturadas e as estimativas afetivas descritas nas Seções \ref{sec:metodos-extracao} e \ref{sec:metodos-vad}. Este capítulo formaliza o índice e detalha as regras de pontuação e combinação dos procedimentos apresentados na Seção \ref{sec:metodos-modelos}.
 
 \section{DEFINIÇÃO DO ÍNDICE}
 \label{sec:stdi-definicao}
@@ -13,12 +13,12 @@ O Structured Topic Drift Index (STDI) combina quatro componentes de conteúdo, u
 \end{equation}
 A inclusão da contradição produz o escore intermediário pela função $J(C,K)$, acrescentando uma fração da distância restante até um:
 \begin{equation}
- J(C,K) = C + (1-C)\,0{,}20\,K.
+ J(C,K) = C + (1-C)\cdot 0{,}20\cdot K.
  \label{eq:stdi-contradicao}
 \end{equation}
 Por fim, a deriva afetiva é incorporada ao escore intermediário obtido. Denotando esse valor por $J$, a função $F(J,A)$ representa o STDI completo:
 \begin{equation}
- F(J,A) = J + (1-J)\,0{,}20\,A.
+ F(J,A) = J + (1-J)\cdot 0{,}20\cdot A.
  \label{eq:stdi-completo}
 \end{equation}
 No cálculo adotado, os quatro componentes de conteúdo recebem pesos iguais de 0,25. A contradição interna e a deriva afetiva são incorporadas em sequência, cada uma com coeficiente de 0,20 sobre a distância restante até um. Os incrementos não equivalem a parcelas fixas de 20\% do total: sua contribuição diminui conforme o escore anterior se aproxima de um. Por construção, $F(J,A)$ permanece em $[0,1]$. Essa notação permite aplicar a mesma função aos escores intermediários dos comparadores e à fonte afetiva selecionada, definida na Seção \ref{sec:metodos-vad}.
@@ -32,19 +32,19 @@ Para uma trajetória com texto inicial $x_0$ e versões $x_1,\ldots,x_4$, distin
 \end{align}
 $O_t$ descreve o afastamento da referência inicial, enquanto $I_t$ descreve a mudança produzida pela etapa em relação ao pai efetivo. Nas árvores, cada incremento utiliza o pai do nó, incluindo o prefixo compartilhado. Na primeira posição, as duas comparações usam o texto original como referência. Nas posições seguintes, uma mudança local pequena pode coexistir com afastamento elevado da origem, caso a etapa preserve uma mensagem já transformada.
 
-O cálculo dos componentes estruturais segue um dos dois caminhos descritos a seguir. Quando ambos são selecionados, seus escores completos são combinados no modo Dual.
-
 \section{CAMINHO CLUSTER}
 
-O caminho Cluster utiliza estruturas extraídas pelo LLM e embeddings de \path{sentence-transformers/all-MiniLM-L6-v2}. A representação de sentenças e a comparação por similaridade cosseno se apoiam no procedimento de Sentence-BERT \cite{reimers2019sbert}. MiniLM fundamenta a família de modelos compactos que dá origem ao encoder utilizado \cite{wang2020minilm}. Os artigos fundamentam essas representações, mas as regras de alinhamento e de agregação descritas a seguir pertencem à implementação deste estudo.
+A comparação por similaridade cosseno utiliza as representações numéricas já descritas na Seção \ref{sec:metodos-modelos}. Sentence-BERT fundamenta a representação de sentenças \cite{reimers2019sbert}, e MiniLM fundamenta a família do encoder utilizado \cite{wang2020minilm}. As regras de alinhamento e de agregação descritas a seguir pertencem à implementação deste estudo.
 
 Nesse caminho, os quatro componentes de conteúdo são calculados pelas comparações descritas a seguir. O componente $K$, por sua vez, utiliza o escore de contradição interna atribuído pelo LLM durante a extração do texto comparado, sem ser calculado pela similaridade dos embeddings.
 
-Para preparar as comparações de cada árvore, o sistema reúne as expressões extraídas dos textos originais e das reescritas das 50 entradas. Essas expressões são organizadas em listas separadas de temas, subtópicos, entidades, relações e ações. Uma expressão repetida é representada por um único vetor, reutilizado nas comparações em que ela aparece. Essa preparação atende tanto à comparação de uma versão com o original quanto à comparação com a mensagem recebida do nó anterior, sem remover informações das estruturas individuais.
+Neste cálculo, o termo \emph{expressões} designa os conteúdos textuais dos campos de tema, subtópicos, entidades, relações e ações. Uma expressão pode ser uma palavra, um nome composto ou uma frase. Por exemplo, uma entidade como ``Carteira Nacional de Habilitação (CNH)'' constitui uma única expressão, embora contenha várias palavras. Para representar uma relação, o sistema reúne os valores de sujeito, ação e objeto em uma sequência textual. O conteúdo do campo de ação também é considerado separadamente.
+
+Para preparar as comparações de cada árvore, o sistema reúne essas expressões dos textos originais e das reescritas das 50 entradas, organizando-as em listas separadas por tipo de campo. Uma expressão repetida é representada por um único vetor, reutilizado nas comparações em que ela aparece. Essa preparação atende tanto à comparação de uma versão com o original quanto à comparação com a mensagem recebida do nó anterior, sem remover informações das estruturas individuais.
 
 O modelo de embeddings transforma cada expressão em um vetor numérico que permite comparar sua proximidade semântica com outras expressões. Para isso, o texto da expressão é dividido em tokens, com limite de 512 tokens por expressão. O vetor resulta da média das representações dos tokens, ignorando o preenchimento usado para organizar os lotes, conforme indicado pela máscara de atenção. Em seguida, o vetor é normalizado para ter comprimento unitário. O encoder é utilizado com seus parâmetros pré-treinados, sem treinamento adicional para atribuir escores de deriva aos pares do estudo.
 
-A pontuação dos componentes é calculada pela similaridade cosseno entre esses vetores e pelas regras de correspondência descritas a seguir. O K-means também é executado sobre as listas de expressões, mas seus resultados servem apenas para registrar identificadores de grupos para inspeção.\footnote{O agrupamento utiliza dez inicializações e estado aleatório 42. Quando o número de grupos não é informado, adota-se $\min(\max(2,\lceil\sqrt{n}\rceil),n)$ para $n>1$, em que $n$ é o número de expressões distintas da lista. O resultado é limitado pelo número de vetores distintos. Quando há apenas um vetor distinto, forma-se um único grupo.} Esses identificadores não entram no cálculo dos escores: pertencer ao mesmo grupo ou a grupos diferentes não determina a deriva. Assim, o nome Cluster identifica esse caminho da implementação, mas o cálculo se baseia nas similaridades dos embeddings e nos ajustes estruturais. Uma diferença de domínio temático também não impõe automaticamente deriva máxima.
+A pontuação dos componentes é calculada pela similaridade cosseno entre esses vetores e pelas regras de correspondência descritas a seguir. O K-means também é aplicado aos embeddings das expressões de cada lista, mas seus resultados servem apenas para registrar identificadores de grupos para inspeção.\footnote{O agrupamento utiliza dez inicializações e \textit{seed} 42. Quando o número de grupos não é informado, adota-se $\min(\max(2,\lceil\sqrt{n}\rceil),n)$ para $n>1$, em que $n$ é o número de expressões distintas da lista. O resultado é limitado pelo número de vetores distintos. Quando há apenas um vetor distinto, forma-se um único grupo.} Esses identificadores não entram no cálculo dos escores: pertencer ao mesmo grupo ou a grupos diferentes não determina a deriva. Assim, o nome Cluster identifica esse caminho da implementação, mas o cálculo se baseia nas similaridades dos embeddings e nos ajustes estruturais. Uma diferença de domínio temático também não impõe automaticamente deriva máxima.
 
 Para o tema principal, rótulos iguais após normalização recebem deriva zero. Nos demais casos, utiliza-se um menos a similaridade cosseno limitada a $[0,1]$.
 
@@ -58,13 +58,22 @@ Como exemplo hipotético, considere que o original contenha os subtópicos saúd
 \]
 Os valores são apenas ilustrativos. O exemplo mostra que a ausência de um subtópico entra no cálculo mesmo quando os demais encontram correspondências semelhantes. Para entidades, aplica-se o mesmo procedimento. Quando ambas as listas estão vazias, atribui-se deriva zero. Quando apenas uma está vazia, atribui-se deriva um.
 
-Nas relações, o núcleo semântico combina similaridades da relação completa, do sujeito, da ação e do objeto, com pesos 0,45, 0,25, 0,15 e 0,15. A comparação da ação base separa negação explícita e duração registrada, preservando atribuições e finalidades. Quando ambas as ações são intransitivas, a ausência conjunta de objeto não é tratada como uma diferença. O alinhamento guloso dos núcleos ocorre antes dos ajustes de qualificadores.
+Nas relações, o núcleo semântico combina similaridades da relação completa, do sujeito, da ação e do objeto, com pesos 0,45, 0,25, 0,15 e 0,15. Para calcular essas similaridades, utiliza-se a ação base: a descrição da ação sem a negação explícita e sem o trecho de duração já registrado em campo próprio. Como exemplo didático, ``não adiou as negociações por dois dias'' fornece a ação base ``adiou as negociações'', enquanto a polaridade permanece negada e a duração permanece registrada como dois dias. Essas características são consideradas posteriormente pelos ajustes de polaridade e de valores numéricos.
 
-Se $d_s$ é a distância semântica de uma relação alinhada e $\delta_p$ vale zero para polaridades conhecidas iguais e um para polaridades conhecidas diferentes, aplica-se
+As informações sobre quem fez uma afirmação e sobre a finalidade atribuída à ação permanecem na representação utilizada na comparação. Por exemplo, se o relato atribui ao sindicato a interpretação de que o governo adiou negociações para enfraquecer a mobilização, essa atribuição e a finalidade de enfraquecer a mobilização são preservadas. A ação base também conserva verbos cujo próprio significado é negativo, como ``recusou'' ou ``ignorou''. Quando ambas as ações são intransitivas, a ausência conjunta de objeto não é tratada como uma diferença. O alinhamento guloso dos núcleos ocorre antes dos ajustes de qualificadores.
+
+Após o alinhamento, cada par reúne uma relação do texto de referência e uma relação da reescrita. A distância semântica $d_s$ resume as diferenças de significado entre essas representações. O ajuste seguinte considera também a polaridade gramatical das ações. O indicador $\delta_p$ recebe zero quando ambas as relações são afirmativas ou ambas são negadas, e recebe um quando uma é afirmativa e a outra é negada. A distância ajustada, $d_p$, combina a distância semântica com peso 0,80 e esse indicador com peso 0,20:
 \begin{equation}
- d_p = 0{,}80d_s + 0{,}20\delta_p.
+ d_p = 0{,}80\cdot d_s + 0{,}20\cdot\delta_p.
  \label{eq:cluster-polaridade}
 \end{equation}
+Como exemplo didático, suponha que duas relações tenham distância semântica $d_s=0{,}30$. O resultado depende de suas polaridades:
+\[
+\begin{aligned}
+ \text{Polaridades iguais:}\quad d_p &= 0{,}80\cdot 0{,}30 + 0{,}20\cdot 0 = 0{,}24,\\
+ \text{Polaridades diferentes:}\quad d_p &= 0{,}80\cdot 0{,}30 + 0{,}20\cdot 1 = 0{,}44.
+\end{aligned}
+\]
 Essa regra pode reduzir a distância quando as polaridades coincidem, mesmo que outros aspectos da relação tenham mudado. Não há uma etapa adicional que exija equivalência de predicados para conceder essa redução. Relações sem correspondência contribuem com distância um, sem desconto de polaridade.
 
 Valores numéricos correspondentes são alinhados pelo papel dentro da relação já pareada, após normalização de unidades compatíveis. Para valores escalares exatos, a mudança é
@@ -74,7 +83,7 @@ Valores numéricos correspondentes são alinhados pelo papel dentro da relação
 \end{equation}
 Dois zeros recebem zero. A passagem de zero para um valor não nulo recebe um. Adições e omissões numéricas explícitas contribuem com um. Entre várias mudanças comparáveis de uma relação, utiliza-se o máximo, $d_n$, e não a média. O ajuste final é
 \begin{equation}
- d_r = d_p + (1-d_p)\,0{,}20\,d_n.
+ d_r = d_p + (1-d_p)\cdot 0{,}20\cdot d_n.
  \label{eq:cluster-relacao}
 \end{equation}
 Datas completas e identificadores são comparados por igualdade, sem variação percentual. Unidades monetárias exigem a mesma moeda e não envolvem conversão cambial. Medidas aproximadas, ambíguas ou incompatíveis mantêm diagnóstico de indisponibilidade do ajuste numérico. Nesse caso, conserva-se a distância semântica ajustada por polaridade, sem inventar um valor. A deriva de relações resulta da soma das distâncias alinhadas e das penalizações por relações excedentes, dividida pelo tamanho da maior lista. A versão estruturada desse caminho é \path{cluster_v4}.
@@ -104,7 +113,7 @@ Nas rodadas inglesas, o STDI selecionado é Dual. Seja $J_{\mathrm{Cl}}$ o escor
  \frac{F(J_{\mathrm{Cl}},A_{\mathrm{sel}})+\overline{F}_{\mathrm{LLM}}(A_{\mathrm{sel}})}{2},
  \label{eq:stdi-dual}
 \end{equation}
-com pesos iguais para os dois caminhos. Nas rodadas brasileiras, o STDI selecionado corresponde apenas à Equação \ref{eq:stdi-llm-media}, com VAD LLM. O identificador \path{dual_stdi_v6} designa a versão do fluxo. A configuração registrada determina quais caminhos foram selecionados.
+com pesos iguais para os dois caminhos. Nas rodadas em português, o STDI selecionado corresponde apenas à Equação \ref{eq:stdi-llm-media}, com VAD LLM. O identificador \path{dual_stdi_v6} designa a versão do fluxo. A configuração registrada determina quais caminhos foram selecionados.
 
 Na configuração Dual/Dual, os resultados individuais registrados utilizam fontes afetivas diferentes: o ramo Cluster combina seus componentes estruturais com VAD BERT, enquanto o ramo LLM utiliza VAD LLM. Para obter o STDI Dual, o sistema recalcula os escores completos dos dois caminhos utilizando a mesma deriva VAD Dual e, depois, calcula sua média, conforme a Equação \ref{eq:stdi-dual}. Por isso, tirar diretamente a média dos dois resultados individuais exibidos pode produzir um valor diferente do agregado final.
 
