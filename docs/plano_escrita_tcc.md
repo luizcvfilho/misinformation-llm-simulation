@@ -95,7 +95,7 @@ Configurações: `data/graphs/branching/neutral_relay/`, `neutral_relay_grok/`, 
 4. Delimitar o STDI como descrição de trajetórias e componentes, sem checagem factual externa.
 5. Explicitar três geradores, dois corpora e sequências de perspectivas no escopo, remetendo parâmetros ao capítulo 4.
 
-Os objetivos devem cobrir geração, extração, distância ao original, mudança incremental, VAD e comparações pareadas. A avaliação deve corresponder às comparações quantitativas e inspeções qualitativas realizadas. Retirar notas humanas e não prometer sensibilidades a pesos ou prompts sem resultados correspondentes. A organização do trabalho deve anunciar avaliação e análise, sem protocolo de anotação humana.
+Os objetivos devem cobrir geração, extração, distância ao original, mudança incremental, VAD e comparações pareadas. A avaliação deve corresponder às comparações quantitativas e inspeções qualitativas realizadas. Retirar notas humanas e não prometer sensibilidades a pesos ou prompts sem resultados correspondentes.
 
 Não antecipar resultados estatísticos finais, afirmar validade geral dos pesos ou atribuir causalidade a personalidades humanas.
 
