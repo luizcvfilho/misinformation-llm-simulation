@@ -50,12 +50,35 @@ description of default title context does not override the final runs' explicit
 `rewrite_original_title_context=false` and
 `topic_extraction_original_title_context=false`.
 
+The query history records English politics collections without country or keyword
+filters, from March 25 to March 30, 2026 in Brasilia time. The Python collection
+script is `scripts/fetch_newsdata.py`; it queries the NewsData.io version-1 Latest
+endpoint, follows pagination and accumulates deduplicated CSV records. The service
+documentation is cited as `newsdataapidocs` in Chapter 4.
+
 Portuguese provenance: CSV fields `source_file`, `source_post_id`,
 `conta_usuario`, `selection_rank`, `topic`, `event`, `reason`, `watch`, and
 `review_status`, plus `notebooks/elections_2026_eda.ipynb` for the underlying
 corpus exploration. The first 50 cleaned rows contain 24 source accounts and 45
 distinct event labels; their recorded publication dates range from October 5 to
 October 10, 2026. Event labels are metadata, not independently verified events.
+
+The author reports receiving the Instagram corpus from the advisor. The BRPOL
+source package README inside `brpol_agregados_20260815-20260905.zip` identifies
+Meta Content Library downloads as the source. All 50 selected `source_post_id`
+values match records in `data/elections_2026_source/corpus.parquet`, classified
+as `veiculo_nacional`. The platform documentation is cited as
+`metacontentlibrary`; it documents the service, not the study's selection.
+
+The worked extraction example in Chapter 4 uses original news
+`br2026_3609558795888960`, published by `@portalr7` on October 8, 2026. Its text
+matches the cleaned simulation input and the saved extraction input in
+`simulation_ui_20261018_172257-GPT-BR/evaluation_cache/extraction/extraction_e5d16ee11725d392b570c874292cbb192f1ed461e962c5045cb348c958c52390.json`.
+The example table summarizes saved fields, including the negated CNH relation,
+age values, recommendation and hypothesis labels, narrative frame, and zero
+internal-contradiction extraction score. The intransitive sentence and the
+contradiction contrast are explicitly marked as didactic examples, rather than
+observed outputs. No new extraction was requested.
 
 Comparing the 100 rows of `simulation_news_100.csv` and
 `simulation_news_100_cleaned.csv` shows 98 changed descriptions. Only

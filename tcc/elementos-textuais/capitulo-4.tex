@@ -42,37 +42,95 @@ e inspeção qualitativa dos textos.}}
 \legend{Fonte: elaboração própria.}
 \end{figure}
 
-A exposição acompanha essa organização. Este capítulo apresenta os dados, os modelos, o protocolo das cadeias, a extração estrutural, a estimação afetiva e os procedimentos de avaliação. O Capítulo \ref{ch:stdi} detalha o cálculo dos escores de deriva. Os prompts completos estão no Apêndice \ref{ap:prompts}. A identificação dos dados, a localização dos registros e os procedimentos para recompor as análises estão descritos no Apêndice \ref{ap:rastreabilidade}. Os diagnósticos exploratórios que fundamentaram a escolha dos procedimentos são sintetizados na Seção \ref{sec:desenvolvimento-stdi}, separados das simulações finais.
+Este capítulo apresenta os dados, a extração estrutural, os modelos, o protocolo das cadeias, a estimação afetiva e os procedimentos de avaliação. O Capítulo \ref{ch:stdi} detalha o cálculo dos escores de deriva. Os prompts completos estão no Apêndice \ref{ap:prompts}. A identificação dos dados, a localização dos registros e os procedimentos para recompor as análises estão descritos no Apêndice \ref{ap:rastreabilidade}. Os diagnósticos exploratórios que fundamentaram a escolha dos procedimentos são sintetizados na Seção \ref{sec:desenvolvimento-stdi}, separados das simulações finais.
 
 \section{DADOS}
 \label{sec:metodos-dados}
 
-Foram utilizados dois corpora com 50 entradas cada: descrições de notícias políticas em inglês e legendas de publicações jornalísticas em português no contexto eleitoral brasileiro de 2026. A escolha mantém o domínio jornalístico e político em comum, com diferenças de idioma, acontecimentos, fontes, período e formato. Cada corpus foi submetido aos mesmos três geradores e às mesmas oito trajetórias para examinar se os padrões observados nas comparações entre trajetórias reaparecem no outro conjunto. Dentro de um corpus, preservaram-se a seleção, a ordem, os identificadores e os textos de entrada entre geradores.
+Foram utilizados dois corpora com 50 entradas cada: descrições de notícias políticas em inglês, obtidas pelo serviço NewsData.io, e legendas de publicações jornalísticas do Instagram em português, provenientes de um corpus disponibilizado pelo orientador no contexto eleitoral brasileiro de 2026. A escolha mantém o domínio jornalístico e político em comum, com diferenças de idioma, acontecimentos, fontes, período e formato. Cada corpus foi submetido aos mesmos três geradores e às mesmas oito trajetórias para examinar se os padrões observados nas comparações entre trajetórias reaparecem no outro conjunto. Dentro de um corpus, preservaram-se a seleção, a ordem, os identificadores e os textos de entrada entre geradores.
+
+Os caminhos de arquivos apresentados nesta seção são relativos à raiz do repositório do projeto no GitHub.\footnote{Repositório do projeto: \url{https://github.com/luizcvfilho/misinformation-llm-simulation}.}
 
 Como as entradas são notícias distintas, a análise compara os padrões entre os corpora sem parear notícias de um conjunto com as do outro. A comparação complementar da Seção \ref{sec:resultados-corpora} utiliza o mesmo procedimento de comparação estrutural e estimação afetiva por LLM nos dois conjuntos. Esse procedimento reduz diferenças de mensuração, mas as diferenças de origem e composição dos corpora impedem isolar o efeito do idioma.
 
-O arquivo \path{data/graphs/graph_politics_news.csv} reúne 100 registros selecionados intencionalmente de uma base de 5.519 notícias políticas, acompanhados de um registro de metadados identificado por \path{__query_metadata__}. Para as simulações finais, esse registro foi removido e foram utilizadas as primeiras 50 notícias na ordem do arquivo. O corpo processado corresponde ao campo \path{description}. O título e o identificador foram preservados para rastreabilidade, mas o título separado não integrou o contexto de reescrita ou de extração na configuração final.
+As notícias em inglês foram obtidas no serviço NewsData.io por meio de sua API, uma interface que permite consultar automaticamente registros de notícias de diferentes veículos \cite{newsdataapidocs}. A coleta foi executada por um script em Python que consultava a categoria política em inglês, sem filtro de país ou de palavras-chave, e percorria as páginas de resultados disponibilizadas pelo serviço. Os registros documentam coletas entre 25 e 30 de março de 2026. Os resultados foram acumulados em um arquivo CSV, com remoção de registros repetidos e preservação de título, descrição, veículo de origem, link da notícia, idioma e data de publicação. O script utilizado está em \path{scripts/fetch_newsdata.py}, e a base acumulada foi preservada em \path{data/raw/politics_news.csv}.
+
+O arquivo \path{data/graphs/graph_politics_news.csv} reúne 100 registros selecionados intencionalmente dessa base de 5.519 notícias políticas, acompanhados de um registro de metadados identificado por \path{__query_metadata__}. Para as simulações finais, esse registro foi removido e foram utilizadas as primeiras 50 notícias na ordem do arquivo. O corpo processado corresponde ao campo \path{description}. O título e o identificador foram preservados para rastreabilidade, mas o título separado não integrou o contexto de reescrita ou de extração na configuração final.
 
 A seleção documentada partiu de registros em inglês, com categoria política, descrições de 150 a 3.000 caracteres e pelo menos 25 palavras separadas por espaços, excluindo registros cujo indicador de duplicação de origem fosse verdadeiro. A triagem resultou em 2.178 títulos distintos elegíveis. Buscas por palavras-chave auxiliaram a localização de candidatos. A escolha editorial considerou os títulos e as descrições disponíveis, procurando conflitos explícitos, disputas de política pública, atribuições, incertezas e consequências humanas. Os critérios e as justificativas por item estão preservados em \path{data/graphs/graph_politics_news.selection.md} e nos metadados do CSV.
 
 A seleção buscou reunir notícias sobre diferentes temas políticos, limitando a repetição de coberturas de um mesmo acontecimento. Foram exigidos identificadores e títulos normalizados distintos, mas mantiveram-se algumas coberturas relacionadas quando apresentavam enquadramentos diferentes, como nos relatos sobre os protestos \textit{No Kings}. O objetivo foi ampliar a diversidade do material analisado, sem pressupor independência entre todos os acontecimentos. A escolha foi intencional e anterior à análise dos resultados das simulações.
 
-Os textos disponíveis são descrições fornecidas pela coleta, e não matérias integrais: o campo de conteúdo completo da fonte estava indisponível no plano de acesso utilizado. A seleção preservou os valores dos campos originais, incluindo eventuais marcas de HTML, trechos incompletos e linguagem avaliativa dos veículos. Esses elementos integram o material efetivamente recebido pelos agentes. Os registros de coleta e a implementação do projeto identificam o fluxo de obtenção pela API NewsData. Essa procedência não equivale a uma licença de redistribuição dos textos jornalísticos.
+Os textos disponíveis são descrições fornecidas pela coleta, e não matérias integrais: o campo de conteúdo completo da fonte estava indisponível no plano de acesso utilizado. A seleção preservou os valores dos campos originais, incluindo eventuais marcas de HTML, trechos incompletos e linguagem avaliativa dos veículos. Esses elementos integram o material efetivamente recebido pelos agentes.
 
-O corpus brasileiro em português corresponde às primeiras 50 entradas, em ordem, de \path{data/elections_2026/simulation_news_100_cleaned.csv}. O arquivo contém 100 legendas selecionadas de publicações de veículos jornalísticos. Os registros preservam o identificador da publicação, a conta de origem, a data, o caminho do corpus de procedência e os campos de seleção \path{selection_rank}, \path{topic}, \path{event}, \path{reason} e \path{watch}. Esses campos documentam a ordenação, o assunto e os aspectos que motivaram a inclusão.
+O corpus brasileiro foi recebido do orientador como um conjunto de publicações do Instagram. Essa documentação informa que os registros foram obtidos por downloads da Meta Content Library, ferramenta de pesquisa da Meta que permite consultar conteúdos públicos de suas plataformas \cite{metacontentlibrary}. Para este estudo, foram selecionadas legendas de publicações de contas classificadas como veículos jornalísticos nacionais no corpus recebido. A conferência dos identificadores confirmou que as 50 publicações utilizadas nas simulações estão presentes no arquivo de origem \path{data/elections_2026_source/corpus.parquet}.
+
+O recorte em português corresponde às primeiras 50 entradas, em ordem, de \path{data/elections_2026/simulation_news_100_cleaned.csv}. O arquivo contém 100 legendas selecionadas de publicações de veículos jornalísticos. Os registros preservam o identificador da publicação, a conta de origem, a data, o caminho do corpus de procedência e os campos de seleção \path{selection_rank}, \path{topic}, \path{event}, \path{reason} e \path{watch}. Esses campos documentam a ordenação, o assunto e os aspectos que motivaram a inclusão.
 
 No conjunto em português, a seleção priorizou publicações ligadas a um contexto temático comum: as eleições brasileiras de 2026. Esse recorte concentra os assuntos em um mesmo processo político, sem exigir que as publicações descrevam o mesmo acontecimento específico. As 50 entradas utilizadas provêm de 24 contas, com datas de publicação registradas entre 5 e 10 de outubro de 2026, e contêm 45 valores distintos no campo de evento. Enquanto o conjunto em inglês buscou maior diversidade de temas políticos, o conjunto brasileiro privilegiou esse recorte eleitoral. Em ambos, publicações sobre um mesmo acontecimento podem permanecer relacionadas. As publicações foram selecionadas por sua pertinência ao contexto eleitoral e aos objetivos do estudo.
 
-Os dados têm origem em legendas de publicações de veículos jornalísticos em perfis públicos no Instagram, reunidas em um corpus sobre o contexto eleitoral brasileiro de 2026. Após a seleção das notícias, as legendas passaram por uma limpeza para remover trechos acessórios à apresentação da notícia, como chamadas para leitura no site, pedidos de interação, hashtags e créditos de autoria ou de imagens. O objetivo desse tratamento foi concentrar o texto no relato jornalístico utilizado pelos agentes. Foram preservados os identificadores e a ordem das publicações selecionadas, e a versão resultante da limpeza foi utilizada como entrada das simulações.
+Após a seleção das notícias, as legendas passaram por uma limpeza para remover trechos acessórios à apresentação da notícia, como chamadas para leitura no site, pedidos de interação, hashtags e créditos de autoria ou de imagens. O objetivo desse tratamento foi concentrar o texto no relato jornalístico utilizado pelos agentes. Foram preservados os identificadores e a ordem das publicações selecionadas, e a versão resultante da limpeza foi utilizada como entrada das simulações.
 
 A análise utiliza o texto disponível, sem incorporar imagens, vídeos, comentários ou métricas de engajamento à geração ou ao STDI. A identificação de procedência nos dois corpora permite rastrear as entradas.
 
 Foi conferida a correspondência entre as entradas selecionadas e os textos originais preservados nos registros das seis rodadas, sem divergências. A identificação dos arquivos e os detalhes dessa conferência estão apresentados no Apêndice \ref{ap:rastreabilidade}.
 
+\section{EXTRAÇÃO ESTRUTURAL}
+\label{sec:metodos-extracao}
+
+A extração estrutural utiliza um LLM para converter cada texto em uma representação organizada em campos: tema principal, subtópicos, entidades centrais, relações, opiniões ou recomendações, enquadramento narrativo e contradição interna. Essa organização permite comparar aspectos específicos dos textos. A extração é aplicada individualmente à notícia original e às reescritas, recebendo apenas o corpo textual, sem o título separado. A resposta utiliza JSON, um formato que organiza os dados em campos e valores.
+
+O \textit{prompt} de extração especifica os campos e as regras para representar as informações. As instruções solicitam preservar os nomes das entidades conforme aparecem no texto, distinguir afirmações de hipóteses e negações, registrar valores numéricos com seu contexto e não inventar fatos ausentes da entrada. O prompt completo e a identificação de sua versão são apresentados no Apêndice \ref{ap:prompts}. As respostas e os metadados da extração são preservados para inspeção.
+
+Para ilustrar esses campos com uma notícia utilizada nas simulações, considera-se a publicação da conta \texttt{@portalr7} no Instagram em 8 de outubro de 2026 sobre a proposta de permitir a obtenção de CNH aos 16 anos. A legenda atribuía a defesa da proposta a Flávio Bolsonaro e a relacionava à discussão da maioridade penal. O Quadro \ref{quad:exemplo-extracao} sintetiza campos da extração efetivamente preservada para o texto original dessa notícia na rodada com o gerador GPT em português.
+
+\begin{quadro}[htbp]
+\centering
+\caption{Exemplo de extração estrutural de uma notícia do corpus em português.}
+\label{quad:exemplo-extracao}
+\small
+\begin{tabular}{p{3.1cm}p{11.1cm}}
+\hline
+Campo & Síntese do registro extraído \\
+\hline
+Tema principal & Proposta de habilitação para jovens a partir dos 16 anos. \\
+Subtópicos & Regras de habilitação, maioridade penal e apoio eleitoral. \\
+Entidades centrais & Entre as entidades registradas estão Flávio Bolsonaro (PL), Ronaldo Caiado (PSD) e Carteira Nacional de Habilitação (CNH). \\
+Relação com objeto & Sujeito: brasileiros com 16 e 17 anos. Ação: não podem obter. Objeto: Carteira Nacional de Habilitação (CNH). \\
+Tipo de asserção & A defesa da proposta foi classificada como recomendação. A condição de alterar as regras para viabilizá-la foi registrada como hipótese. \\
+Valores numéricos & Idade mínima proposta: 16 anos. Na relação sobre as regras descritas na legenda, foram registradas as idades de 16 e 17 anos. \\
+Opinião ou recomendação & O campo registra a defesa da proposta, atribuída ao candidato. \\
+Enquadramento narrativo & Associação entre redução da idade para habilitação e responsabilização criminal de adolescentes. \\
+Contradição interna & O campo de contradição interna recebeu valor zero na extração. \\
+\hline
+\end{tabular}
+\legend{Fonte: elaboração própria, a partir da publicação de \texttt{@portalr7} de 8 de outubro de 2026 e da extração preservada neste estudo. Os campos foram sintetizados para apresentação.}
+\end{quadro}
+
+Uma relação representa quem realiza uma ação, qual é essa ação e sobre quem ou o que ela recai. Na relação apresentada no quadro, o sujeito identifica o grupo ao qual a regra descrita na legenda se refere, a ação preserva a negação e o objeto identifica o documento que não pode ser obtido segundo o relato. As relações extraídas dessa notícia têm objeto preenchido. Para ilustrar a possibilidade de objeto vazio, pode-se usar a frase didática ``Moradores protestaram'': o verbo não exige objeto, de modo que esse campo permanece vazio.
+
+Campos adicionais preservam características da afirmação. Na mesma relação, a ação com sinal registra ``não podem obter'', a ação base registra ``podem obter'' e a polaridade é negada. O escopo da negação recai sobre a possibilidade de obter a habilitação. A polaridade descreve essa característica gramatical, sem indicar se a afirmação é verdadeira. A extração também distinguiu a defesa de uma proposta, registrada como recomendação, da condição necessária para sua aplicação, registrada como hipótese. Assim, a representação não converte a proposta em uma regra já aprovada. Recomendações, hipóteses e intenções atribuídas são diferenciadas de afirmações sobre acontecimentos para preservar essas distinções na comparação.
+
+Valores numéricos são associados à relação e ao papel que desempenham nela, incluindo tipo, valor, unidade, expressão de origem e estado exato, aproximado ou desconhecido. Na proposta descrita nessa notícia, o valor 16 foi registrado como idade mínima, com unidade em anos e estado exato. Anos representam idade nesse contexto, e não duração de um acontecimento. Além disso, a idade proposta e as idades citadas na descrição das regras vigentes pertencem a relações diferentes. Essa associação evita comparar números apenas por proximidade ou posição na lista. A ausência de um valor informado não deve ser interpretada como valor zero. Atribuições e finalidades permanecem na ação ou no objeto, e opiniões puras são registradas separadamente de alegações sobre acontecimentos.
+
+A contradição interna descreve incompatibilidades no próprio texto, com escore entre zero e um, considerando severidade e centralidade. Nesse caso, descrever uma restrição existente e defender sua alteração não constitui, por si só, uma contradição. O extrator registrou ausência de contradição interna. Como contraste didático, haveria incompatibilidade se o mesmo relato afirmasse e negasse que uma mesma regra permite a habilitação aos 16 anos, no mesmo período e sob as mesmas condições. Essa incompatibilidade dentro de uma versão é diferente de uma mudança entre duas versões.
+
+O enquadramento narrativo resume a forma predominante de apresentação do relato, quando identificável. No exemplo, a extração registrou a associação entre a proposta de habilitação e a discussão da responsabilização criminal de adolescentes. Esse campo descreve como o assunto é situado no relato. Na comparação por um modelo de linguagem, ele acompanha os textos completos como contexto, mas não recebe um componente ou peso próprio na fórmula do STDI. Tipo de asserção, opiniões e demais qualificadores tampouco recebem, cada um, um peso autônomo: sua utilização depende do procedimento de comparação. Isso impede interpretar o índice como uma soma de todos os campos extraídos.
+
+Estruturas já extraídas podem ser reutilizadas quando os textos e as configurações são compatíveis.
+
 \section{MODELOS, AGENTES E PERSPECTIVAS}
 \label{sec:metodos-modelos}
 
-Cada corpus foi processado por três geradores: \path{gpt-6-luna}, \path{grok-build-0.1} e \path{gemini-3.5-flash-lite}, identificados nos registros pelos provedores \path{chatgpt}, \path{grok} e \path{gemini}, respectivamente. Cada rodada utiliza um único gerador em todos os seus nós. A Tabela \ref{tab:configuracao-rodadas} apresenta as combinações de corpus, gerador e mensuração.
+Cada corpus foi processado por três geradores: \path{gpt-6-luna}, \path{grok-build-0.1} e \path{gemini-3.5-flash-lite}, identificados nos registros pelos provedores \path{chatgpt}, \path{grok} e \path{gemini}, respectivamente. Cada rodada utiliza um único gerador em todos os seus nós.
+
+Os geradores produzem as reescritas, que são posteriormente submetidas à mensuração das mudanças com as estruturas descritas na Seção \ref{sec:metodos-extracao}. A \emph{avaliação estrutural} utiliza um par de textos para atribuir escores às mudanças de conteúdo e à contradição interna do texto reescrito. A estimação afetiva atribui a cada texto notas de valência, ativação e dominância (VAD), a partir das quais se calcula a mudança de tom entre versões.
+
+A comparação estrutural utiliza dois procedimentos. O procedimento \emph{Cluster} compara os componentes de conteúdo das estruturas extraídas por meio de representações numéricas, os \textit{embeddings}, e de regras para diferenças como negação e quantidades. O modelo \path{sentence-transformers/all-MiniLM-L6-v2} produz essas representações numéricas para estimar a proximidade de significado entre expressões. No procedimento \emph{LLM}, o modelo recebe os dois textos completos e suas estruturas e atribui escores conforme os critérios definidos no prompt.
+
+Uma omissão ou inconsistência nos campos extraídos pode afetar os escores do procedimento Cluster, que compara essas estruturas. O avaliador LLM também recebe os textos completos para realizar sua comparação.
+
+O nome \emph{Dual} indica a combinação de dois procedimentos. No STDI Dual, calculam-se os escores completos de Cluster e LLM com a mesma medida de mudança afetiva e toma-se a média dos dois resultados, com pesos iguais. No VAD Dual, a mudança afetiva é estimada separadamente pelo modelo baseado em BERT, \path{RobroKools/vad-bert}, e pelo LLM. Em seguida, calcula-se a média das duas mudanças normalizadas. Essa combinação ocorre depois de comparar as notas dos textos de cada par, sem promediar suas notas brutas de VAD. A Tabela \ref{tab:configuracao-rodadas} apresenta os procedimentos selecionados em cada rodada.
 
 \begin{table}[htb]
 \centering
@@ -91,10 +149,10 @@ Português & \path{grok-build-0.1} & LLM & LLM \\
 Português & \path{gemini-3.5-flash-lite} & LLM & LLM \\
 \hline
 \end{tabular}
-\legend{Fonte: elaboração própria, a partir dos resumos das execuções finais. Cada rodada utiliza 50 entradas.}
+\legend{Fonte: elaboração própria, a partir dos resumos das execuções finais. Cada rodada utiliza 50 entradas. Em STDI, Dual combina Cluster e LLM. Em VAD, Dual combina as mudanças afetivas estimadas por BERT e LLM. LLM indica o uso exclusivo da avaliação por modelo de linguagem no procedimento correspondente.}
 \end{table}
 
-A geração deve ser distinguida da mensuração. Em todas as rodadas, o modelo \path{gpt-6-luna}, pelo provedor \path{chatgpt}, realiza a extração estrutural, a avaliação estrutural por LLM e a estimação VAD por LLM. A escolha desse modelo como avaliador comum às seis rodadas foi motivada pelo custo das avaliações. No corpus inglês, o caminho Cluster utiliza adicionalmente o encoder \path{sentence-transformers/all-MiniLM-L6-v2}, enquanto o VAD Dual inclui \path{RobroKools/vad-bert}. Esses dois modelos locais não participam do STDI ou do VAD selecionados nas rodadas brasileiras.
+Em todas as rodadas, o modelo \path{gpt-6-luna}, pelo provedor \path{chatgpt}, realiza a extração estrutural, a avaliação estrutural por LLM e a estimação VAD por LLM. A escolha desse modelo como avaliador comum às seis rodadas foi motivada pelo custo das avaliações. Nas rodadas em inglês, a mensuração também utiliza os modelos de embeddings e de VAD baseado em BERT descritos acima, executados localmente. Nas rodadas em português, os componentes estruturais são avaliados pelo procedimento LLM, e o tom afetivo é estimado apenas pelo LLM.
 
 Na reescrita, o sistema solicita temperatura 0,8 para Grok e Gemini. Para identificadores da família GPT-6, o adaptador de requisições omite esse parâmetro. A proveniência da extração e do avaliador estrutural registra temperatura solicitada de 0,1 e temperatura enviada ausente para \path{gpt-6-luna}. Os identificadores de API e as respostas preservadas caracterizam os modelos utilizados.
 
@@ -122,7 +180,7 @@ A perspectiva N funciona como referência operacional de retransmissão. Sua ins
 \section{GERAÇÃO DAS CADEIAS DE REESCRITA}
 \label{sec:metodos-cadeias}
 
-As seis rodadas adotam um protocolo de retransmissão interpretativa, no qual cada agente interpreta a mensagem recebida segundo a perspectiva atribuída e produz o relato que transmitiria ao agente seguinte. Na implementação, \path{interpretive} é o identificador desse modo de reescrita, enquanto \path{interpretive_v2} identifica a versão do conjunto de instruções (\textit{prompt}) utilizada nas execuções. A adoção desse protocolo no desenvolvimento do projeto foi discutida na Seção \ref{sec:consolidacao-cadeias}.
+As seis rodadas adotam um protocolo de retransmissão interpretativa, no qual cada agente interpreta a mensagem recebida segundo a perspectiva atribuída e produz o relato que transmitiria ao agente seguinte. A adoção desse protocolo no desenvolvimento do projeto foi discutida na Seção \ref{sec:consolidacao-cadeias}.
 
 Cada nó recebe apenas o texto produzido por seu pai, a perspectiva atribuída e a instrução de idioma. Na primeira posição, o texto recebido é a entrada do corpus. Nas posições seguintes, o agente não recebe a notícia original como contexto adicional, o título separado ou o histórico completo da cadeia. Não há acesso a fontes externas para reconstruir informações omitidas.
 
@@ -155,29 +213,14 @@ CCPP e PPCC mantêm a composição de duas perspectivas C e duas P, mas alteram 
 
 Todos os 7.200 nós únicos apresentam reescrita concluída e STDI selecionado válido nas comparações com o original e com o pai efetivo. A reutilização de resultados não constitui uma repetição independente. Os procedimentos de persistência e retomada estão documentados no Apêndice \ref{ap:rastreabilidade}.
 
-\section{EXTRAÇÃO ESTRUTURAL}
-\label{sec:metodos-extracao}
-
-Antes da comparação, cada texto é convertido por LLM em uma representação estruturada: um conjunto de campos que descreve seu tema principal, subtópicos, entidades centrais, relações, opiniões ou recomendações, enquadramento narrativo e contradição interna. Essa organização permite comparar aspectos específicos dos textos, em vez de produzir somente uma avaliação global de mudança. A extração recebe o corpo textual sem o título separado.
-
-A tarefa é orientada por um conjunto de instruções (\textit{prompt}) que especifica os campos a extrair, o formato de resposta em JSON e as regras para representar as informações. Essas instruções solicitam preservar os nomes das entidades conforme aparecem no texto, distinguir afirmações de hipóteses e negações, registrar valores numéricos com seu contexto e não inventar fatos ausentes da entrada. Nas rodadas finais, a versão dessas instruções é identificada na implementação por \path{structured_extraction_v5}. Esse identificador distingue a versão do prompt da versão 2 do esquema de dados, que define a organização dos campos da representação extraída. As respostas e os metadados da extração são preservados para inspeção.
-
-Uma relação representa sujeito, ação e objeto, admitindo objeto vazio em ações intransitivas. Campos adicionais registram ação com sinal, ação base, polaridade, escopo de negação e tipo de asserção. A polaridade distingue afirmação e negação gramaticais, sem indicar verdade ou certeza. Uma hipótese afirmativa e uma hipótese negada podem, portanto, ter o mesmo tipo de asserção e polaridades diferentes. Asserções, hipóteses, recomendações e intenções atribuídas são diferenciadas para evitar que uma possibilidade ou uma fala de terceiro seja automaticamente convertida em fato estabelecido.
-
-Valores numéricos são associados à relação e ao papel que desempenham nela, incluindo tipo, valor, unidade, expressão de origem e estado exato, aproximado ou desconhecido. A representação permite distinguir, por exemplo, quantidade de pessoas, duração e valor monetário. O alinhamento posterior não deve comparar números apenas por proximidade ou posição na lista. Atribuições e finalidades permanecem na ação ou no objeto, e opiniões puras são registradas separadamente de alegações sobre acontecimentos.
-
-A contradição interna descreve incompatibilidades no próprio texto, com escore entre zero e um, considerando severidade e centralidade. O enquadramento narrativo, registrado no campo \path{narrative_frame}, resume a forma predominante de apresentação do relato, quando identificável. Esse campo integra as estruturas fornecidas como contexto ao avaliador LLM, juntamente com os textos completos, mas não recebe um componente ou peso próprio na fórmula do STDI. Tipo de asserção, opiniões e demais qualificadores tampouco recebem, cada um, um peso autônomo: sua utilização depende do comparador. Isso impede interpretar o índice como uma soma de todos os campos extraídos.
-
-A extração e a comparação constituem etapas diferentes. Uma omissão ou inconsistência da extração pode afetar o caminho Cluster, enquanto o avaliador LLM também recebe os textos completos. A reutilização de estruturas compatíveis reduz o número de extrações.
-
 \section{ANÁLISE DE VALÊNCIA, ATIVAÇÃO E DOMINÂNCIA}
 \label{sec:metodos-vad}
 
 Cada texto recebe três valores na escala nominal de um a cinco: valência, relativa à avaliação agradável ou desagradável expressa; ativação, relativa à intensidade do tom; e dominância, relativa à agência ou ao controle emocional expresso. A fundamentação dimensional foi discutida na Seção \ref{sec:representacao-afetiva}.
 
-O estimador neural \path{RobroKools/vad-bert} é documentado como BERT ajustado para regressão das três dimensões em inglês \cite{robrokoolsvadbert}. A implementação executa inferência local, com modelo em modo de avaliação, preenchimento por lote e truncamento em 512 tokens WordPiece. O LLM recebe o texto completo segundo seu \textit{prompt}. Por isso, diferenças entre estimadores também podem envolver a extensão efetivamente processada. Nas rodadas em inglês, utilizou-se a revisão \texttt{c4c659fd\allowbreak17dd5807\allowbreak572b3f0f\allowbreak577de8c4\allowbreak08401ca7}. O identificador do modelo e os escores produzidos estão preservados nos resultados finais.
+O estimador neural \path{RobroKools/vad-bert} é documentado como BERT ajustado para regressão das três dimensões em inglês \cite{robrokoolsvadbert}. A implementação executa inferência local, com modelo em modo de avaliação, preenchimento por lote e truncamento em 512 tokens WordPiece. O LLM recebe o texto completo segundo seu \textit{prompt}. Por isso, diferenças entre estimadores também podem envolver a extensão efetivamente processada. O identificador do modelo e os escores produzidos estão preservados nos resultados finais.
 
-O VAD por LLM utiliza \path{gpt-6-luna} com o \textit{prompt} \path{llm_vad_expressed_tone_v2}. O avaliador recebe um único texto, sem seu par, título separado, perspectiva ou escore BERT. A instrução solicita o tom expresso pelo narrador, incluindo avaliações implícitas apoiadas na redação, e diferencia esse tom das emoções relatadas de personagens.
+O VAD por LLM utiliza \path{gpt-6-luna} com o \textit{prompt} \path{llm_vad_expressed_tone_v2}, reproduzido na seção de estimação afetiva do Apêndice \ref{ap:prompts}. O avaliador recebe um único texto, sem seu par, título separado, perspectiva ou escore BERT. A instrução solicita o tom expresso pelo narrador, incluindo avaliações implícitas apoiadas na redação, e diferencia esse tom das emoções relatadas de personagens.
 
 As saídas do estimador LLM contêm valores, justificativas, trechos de apoio e ambiguidades. O \textit{prompt} esclarece que valência neutra não implica ativação intermediária e que dominância não equivale a certeza, autoridade institucional ou posição hierárquica de um ator. Os trechos de apoio permitem inspecionar a atribuição. As três avaliações repetidas do comparador estrutural reutilizam esses mesmos valores VAD.
 
@@ -207,20 +250,10 @@ A análise organiza os escores por corpus, gerador, entrada, árvore, trajetóri
 
 Examinam-se trajetórias homogêneas, continuações de um prefixo comum e inversões de composição entre C e P ou entre D e N, com NNNN como referência de retransmissão com alterações mínimas. Há uma trajetória observada por entrada e configuração. Os prefixos compartilhados, identificados na Tabela \ref{tab:arvores-finais}, não são contados novamente como gerações independentes. As avaliações repetidas incidem sobre textos já gerados.
 
-No corpus inglês, comparam-se Cluster e LLM com VAD próprio de cada ramo, BERT e LLM respectivamente, e com VAD Dual comum. O recorte comum iguala a deriva afetiva utilizada, mas seu acréscimo ao STDI continua dependente do escore estrutural anterior. Utilizam-se diferenças pareadas, diferenças absolutas e correlações descritivas de Spearman, com identificação da trajetória.
+No corpus inglês, os procedimentos Cluster e LLM são comparados de duas formas. A primeira utiliza os resultados individuais preservados, nos quais o escore Cluster incorpora a mudança afetiva estimada por BERT, e o escore LLM incorpora a mudança afetiva estimada pelo LLM. A segunda utiliza os dois escores calculados com a mesma mudança afetiva, obtida pelo VAD Dual. Essa segunda comparação permite examinar as diferenças entre os procedimentos estruturais mantendo a mesma medida afetiva de entrada. Como o acréscimo afetivo depende do escore estrutural anterior, uma mesma medida VAD não implica acréscimos numericamente iguais aos dois escores. Utilizam-se diferenças pareadas, diferenças absolutas e correlações descritivas de Spearman, com identificação da trajetória.
 
 Entre corpora, o procedimento comum utiliza comparação estrutural LLM e VAD LLM, tanto contra o original quanto incrementalmente. As implicações das diferenças entre corpora e do avaliador comum são discutidas na Seção \ref{sec:discussao-validade}.
 
 As distribuições são apresentadas por medianas, quartis e pontos individuais, e as tabelas também informam médias. Essas estatísticas descrevem o conjunto observado, sem testes de hipótese ou intervalos populacionais, considerando a seleção intencional e as dependências entre entradas e trajetórias.
 
-Durante o desenvolvimento, foram examinados um conjunto histórico de 50 pares e uma auditoria de 36 pares primários, construídos a partir de três cenários fictícios e doze tipos de variante. Esses conjuntos são analisados separadamente das notícias finais. Os controles verificam a resposta do instrumento às alterações introduzidas, sem pressupor uma nota exata para cada par.
-
-Na auditoria de 36 pares, verificou-se se negação, mudança de quantidade e troca de ator recebiam escores maiores que uma paráfrase em cada cenário, totalizando nove comparações de ordenação. A Seção \ref{sec:desenvolvimento-stdi} sintetiza os resultados e identifica as versões utilizadas, e a Tabela \ref{tab:metodos-controles} apresenta as médias de variantes selecionadas.
-
-O piloto afetivo compara BERT e LLM sobre textos mantidos constantes: vinte pares sintéticos e trinta pares de simulação derivados de cinco notícias em seis cadeias anteriores. Os resultados dessa comparação exploratória também são retomados na Seção \ref{sec:desenvolvimento-stdi}.
-
-Também foi preparado um conjunto separado de 18 pares de frases sintéticas para verificar situações específicas, como equivalência entre durações e inversão de quem realiza uma ação.
-
-A inspeção qualitativa relaciona os escores ao conteúdo recebido e produzido. O pesquisador lê o original e a reescrita e consulta as estruturas, os componentes e as justificativas do avaliador LLM. Essa leitura distingue mudanças textuais, como a inclusão de um motivo ou a alteração de um número, de problemas de processamento, como uma entidade preservada que não foi extraída. A interpretação considera a versão do instrumento utilizada em cada avaliação.
-
-O Capítulo \ref{ch:stdi} define o índice empregado nessas comparações. O Capítulo \ref{ch:resultados} apresenta os resultados e os casos das seis rodadas finais, que podem ser recompostos a partir das respostas salvas conforme o Apêndice \ref{ap:rastreabilidade}.
+A inspeção qualitativa de casos das rodadas finais relaciona os escores ao conteúdo recebido e produzido. O autor lê a notícia original e a reescrita e consulta as estruturas, os componentes e as justificativas do avaliador LLM. Essa leitura distingue mudanças textuais, como a inclusão de um motivo ou a alteração de um número, de problemas de processamento, como uma entidade preservada que não foi extraída. A interpretação considera a versão do instrumento utilizada em cada avaliação.
