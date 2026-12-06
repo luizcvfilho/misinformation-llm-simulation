@@ -82,11 +82,9 @@ Cada corpus foi processado por três geradores: \path{gpt-6-luna}, \path{grok-bu
 
 Os geradores produzem as reescritas, que são posteriormente submetidas à mensuração das mudanças com as estruturas descritas na Seção \ref{sec:metodos-extracao}. A \emph{avaliação estrutural} utiliza um par de textos para atribuir escores às mudanças de conteúdo e à contradição interna do texto reescrito. A estimação afetiva atribui a cada texto notas de valência, ativação e dominância (VAD), a partir das quais se calcula a mudança de tom entre versões.
 
-A comparação estrutural utiliza dois procedimentos. O procedimento \emph{Cluster} compara os componentes de conteúdo das estruturas extraídas por meio de representações numéricas, os \textit{embeddings}, e de regras para diferenças como negação e quantidades. O modelo \path{sentence-transformers/all-MiniLM-L6-v2} produz essas representações numéricas para estimar a proximidade de significado entre expressões. No procedimento \emph{LLM}, o modelo recebe os dois textos completos e suas estruturas e atribui escores conforme os critérios definidos no prompt.
+A comparação estrutural utiliza dois procedimentos. O procedimento \emph{Cluster} compara os componentes de conteúdo das estruturas extraídas por \textit{embeddings} produzidos pelo modelo \path{sentence-transformers/all-MiniLM-L6-v2}, combinados a regras para negação e quantidades. No procedimento \emph{LLM}, o modelo recebe os dois textos completos e suas estruturas e atribui escores conforme os critérios definidos no prompt. As regras dos dois procedimentos são detalhadas no Capítulo \ref{ch:stdi}.
 
-Uma omissão ou inconsistência nos campos extraídos pode afetar os escores do procedimento Cluster, que compara essas estruturas. O avaliador LLM também recebe os textos completos para realizar sua comparação.
-
-O nome \emph{Dual} indica a combinação de dois procedimentos. No STDI Dual, calculam-se os escores completos de Cluster e LLM com a mesma medida de mudança afetiva e toma-se a média dos dois resultados, com pesos iguais. No VAD Dual, a mudança afetiva é estimada separadamente pelo modelo baseado em BERT, \path{RobroKools/vad-bert}, e pelo LLM. Em seguida, calcula-se a média das duas mudanças normalizadas. Essa combinação ocorre depois de comparar as notas dos textos de cada par, sem promediar suas notas brutas de VAD. A Tabela \ref{tab:configuracao-rodadas} apresenta os procedimentos selecionados em cada rodada.
+O nome \emph{Dual} indica a combinação de dois procedimentos. No STDI Dual, calculam-se os escores completos de Cluster e LLM com a mesma medida de mudança afetiva e toma-se a média dos dois resultados, com pesos iguais. No VAD Dual, a mudança afetiva é estimada separadamente pelo modelo baseado em BERT, \path{RobroKools/vad-bert}, e pelo LLM, e calcula-se a média das duas mudanças normalizadas (Seção \ref{sec:metodos-vad}). A Tabela \ref{tab:configuracao-rodadas} apresenta os procedimentos selecionados em cada rodada.
 
 \begin{table}[htb]
 \centering
@@ -167,7 +165,7 @@ Cada árvore exige duas operações no prefixo e duas em cada ramo, totalizando 
 
 CCPP e PPCC mantêm a composição de duas perspectivas C e duas P, mas alteram suas posições e a perspectiva final. O mesmo ocorre com DDNN e NNDD. Esses contrastes descrevem diferenças entre ordenações completas, sem isolar um efeito da ordem independente da posição ou do último agente. Já os contrastes CCCC/CCPP, PPPP/PPCC, DDDD/DDNN e NNNN/NNDD compartilham exatamente o prefixo gerado, permitindo observar a continuação de uma mesma mensagem sob perspectivas distintas.
 
-Todos os 7.200 nós únicos apresentam reescrita concluída e STDI calculado com os componentes exigidos pela configuração selecionada, tanto em relação ao original quanto ao texto recebido do antecessor. A reutilização de resultados não constitui uma repetição independente. Os procedimentos de persistência e retomada estão documentados no Apêndice \ref{ap:rastreabilidade}.
+Todos os 7.200 nós únicos apresentam reescrita concluída e STDI calculado com os componentes exigidos pela configuração selecionada, tanto em relação ao original quanto ao texto recebido do antecessor. Os procedimentos de persistência e retomada estão documentados no Apêndice \ref{ap:rastreabilidade}.
 
 \section{EXTRAÇÃO ESTRUTURAL}
 \label{sec:metodos-extracao}
