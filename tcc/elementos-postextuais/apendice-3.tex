@@ -38,7 +38,27 @@ As chaves de reutilização consideram entradas e configurações pertinentes à
 
 Os 24 resumos das árvores registram 50 entradas por árvore e, no conjunto de cada rodada, 1.200 reescritas concluídas, sem erro final de reescrita. Os 7.200 nós apresentam STDI selecionado válido tanto na comparação com o original quanto na incremental. Esses estados documentam a cobertura final disponível e não permitem inferir quantas tentativas foram necessárias para concluir cada operação. As análises usam os estados e a proveniência de cada etapa para distinguir ausência de mensuração de um valor efetivamente igual a zero.
 
-Esses registros estão organizados nos diretórios finais de \path{output/interaction_graph/app_runs/}, com resumos por árvore, registros de nós em JSONL, projeções em \path{paths/}, estruturas, avaliações individuais e caches por etapa. A configuração de corpus, gerador e mensuração de cada rodada está apresentada na Tabela \ref{tab:configuracao-rodadas}. Os nomes dos diretórios de execução e sua correspondência com os corpora estão documentados em \path{docs/plano_escrita_tcc.md}. Os arquivos de configuração das árvores encontram-se em \path{data/graphs/branching/}, nas variantes dos três geradores.
+Esses registros estão organizados nos diretórios finais de \path{output/interaction_graph/app_runs/}, identificados na Tabela \ref{tab:diretorios-rodadas}, com resumos por árvore, registros de nós em JSONL, projeções em \path{paths/}, estruturas, avaliações individuais e caches por etapa. A configuração de corpus, gerador e mensuração de cada rodada está apresentada na Tabela \ref{tab:configuracao-rodadas}. Os arquivos de configuração das árvores encontram-se em \path{data/graphs/branching/}, nas variantes dos três geradores.
+
+\begin{table}[htbp]
+\centering
+\caption{Diretórios das seis rodadas finais.}
+\label{tab:diretorios-rodadas}
+\small
+\begin{tabular}{llp{10.5cm}}
+\hline
+Corpus & Gerador & Diretório \\
+\hline
+Inglês & GPT & \path{simulation_ui_20261016_213859-GPT} \\
+Inglês & Grok & \path{simulation_ui_20261017_160546-GROK} \\
+Inglês & Gemini & \path{simulation_ui_20261017_221432-Gemini} \\
+Português & GPT & \path{simulation_ui_20261018_172257-GPT-BR} \\
+Português & Grok & \path{simulation_ui_20261018_172257-GROK-BR} \\
+Português & Gemini & \path{simulation_ui_20261019_124942-GEMINIBR} \\
+\hline
+\end{tabular}
+\legend{Fonte: elaboração própria, a partir dos registros das execuções. Os nomes são relativos à pasta de execuções indicada no texto.}
+\end{table}
 
 Os agregados e as figuras do Capítulo \ref{ch:resultados} são produzidos pelo script \path{scripts/analyze_tcc_results.py}. Os dados derivados e o manifesto com a identificação das fontes estão preservados em \path{output/analysis/tcc_results/}.
 
