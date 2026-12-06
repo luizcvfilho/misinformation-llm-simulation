@@ -19,7 +19,7 @@
 - Não haverá atribuição humana de valores numéricos esperados aos pares. Retirar essa atividade dos objetivos, pendências e requisitos de conclusão. Campos históricos vazios não serão preenchidos artificialmente nem tratados como tarefa necessária.
 - Usar comparações quantitativas, casos controlados e inspeções qualitativas existentes. Não foi estabelecida uma referência humana numérica independente; isso limita as conclusões sobre validade quantitativa do índice e não constitui promessa de anotação futura.
 - Apresentar somente as oito trajetórias finais. Mencionar cenários anteriores apenas quando necessários para identificar uma análise efetivamente citada, com corpus, modelo e versão próprios. Não apresentar seu catálogo na exposição geral nem apagar artefatos históricos.
-- Manter a pergunta central e os sete capítulos. Alinhar objetivos e contribuições ao estudo realizado, sem acrescentar experimentos ao escopo.
+- Manter a pergunta central e os oito capítulos. Alinhar objetivos e contribuições ao estudo realizado, sem acrescentar experimentos ao escopo.
 
 ## 2. Desenho final e evidências das execuções
 
@@ -222,7 +222,7 @@ Distinguir o afastamento em relação ao original da mudança em relação ao pa
 
 Organizar em blocos, priorizando as rodadas finais:
 
-**Resultados:** `tcc/elementos-textuais/capitulo-6.tex`, com seis tabelas geradas incluídas de `capitulo-6-tabelas.tex` e 11 figuras vetoriais incluídas de `tcc/figuras/chapter6/`. A análise reproduzível está em `scripts/analyze_tcc_chapter_5.py`, com agregados e manifesto em `output/analysis/tcc_chapter_5/` e rastreabilidade em `docs/tcc_chapter_5_evidence.md`. O Capítulo 4 documenta os procedimentos adicionais. As configurações e os escores originais foram preservados, sem novas chamadas a modelos.
+**Resultados:** `tcc/elementos-textuais/capitulo-6.tex`, com seis tabelas geradas incluídas de `capitulo-6-tabelas.tex` e 11 figuras vetoriais incluídas de `tcc/figuras/chapter6/`. A análise reproduzível está em `scripts/analyze_tcc_chapter_5.py`, com agregados e manifesto em `output/analysis/tcc_chapter_5/` e rastreabilidade em `docs/tcc_chapter_6_evidence.md`. O Capítulo 4 documenta os procedimentos adicionais. As configurações e os escores originais foram preservados, sem novas chamadas a modelos.
 
 O capítulo inclui evolução contra o original e incrementos, boxplots finais, contrastes pareados de continuações, sequências e geradores, decomposição e direção VAD, comparação Cluster/LLM em inglês com VAD próprio e comum, comparação dos corpora com LLM/LLM e seis casos qualitativos. As estatísticas são descritivas, sem testes de hipótese ou intervalos populacionais. Uma oscilação de STDI em versões lexicalmente equivalentes foi registrada como limite de mensuração, sem modificar os resultados salvos.
 
@@ -237,7 +237,7 @@ Cada tabela deve informar corpus, denominador, unidade, configuração e versão
 
 ### 3.7 Discussão
 
-**Primeira redação implementada:** `tcc/elementos-textuais/capitulo-7.tex`, com interpretação das trajetórias, componentes, geradores e dimensão afetiva; comparação com a literatura; ameaças à validade; e alcance dos achados. O texto distingue preservação local de recuperação do original e separa variação textual de variação da mensuração. A rastreabilidade está em `docs/tcc_chapter_6_evidence.md`. O capítulo utiliza os resultados existentes, sem novas simulações, avaliações ou alterações bibliográficas, e o projeto completo compilou com sucesso. A Conclusão foi desenvolvida posteriormente, conforme a Seção 3.8.
+**Primeira redação implementada:** `tcc/elementos-textuais/capitulo-7.tex`, com interpretação das trajetórias, componentes, geradores e dimensão afetiva; comparação com a literatura; ameaças à validade; e alcance dos achados. O texto distingue preservação local de recuperação do original e separa variação textual de variação da mensuração. A rastreabilidade está em `docs/tcc_chapter_7_evidence.md`. O capítulo utiliza os resultados existentes, sem novas simulações, avaliações ou alterações bibliográficas, e o projeto completo compilou com sucesso. A Conclusão foi desenvolvida posteriormente, conforme a Seção 3.8.
 
 Perguntas orientadoras, a responder com as análises existentes:
 
@@ -246,13 +246,13 @@ Perguntas orientadoras, a responder com as análises existentes:
 - Onde métodos e estimadores VAD divergem? Quais mudanças qualitativas ficam mal representadas no escore?
 - Como extração, rubricas, extensão, seleção dos corpora e falta de referência humana numérica limitam as conclusões?
 
-Discutir prefixos compartilhados, cache, falta de repetições independentes da geração, parâmetros distintos dos provedores e avaliador comum. `gpt-6-luna` gera uma condição e avalia todas: possível dependência metodológica, sem demonstração automática de favorecimento. A variação das três notas não expressa a incerteza de toda a geração e mensuração.
+Discutir prefixos compartilhados, cache, falta de repetições independentes da geração, parâmetros distintos dos provedores e avaliador comum. `gpt-6-luna` é um dos três geradores, com reescritas nos dois corpora, e realiza a extração estrutural e as avaliações estrutural e afetiva por LLM nas seis rodadas: possível dependência metodológica, sem demonstração automática de favorecimento. A variação das três notas não expressa a incerteza de toda a geração e mensuração.
 
 Comparar alvo e limites com `liu2025stepwise` e `mohamed2025broken`. Usar `chuang2024opinion`, `frisch2024interaction`, `abdurahman2025primer` e fontes de avaliação por LLM para contextualizar limitações, sem atribuir à literatura resultados próprios.
 
 ### 3.8 Conclusão
 
-**Primeira redação implementada em 22/10/2026:** `tcc/elementos-textuais/capitulo-8.tex`, com resposta à pergunta de pesquisa, contribuições e limites do estudo e trabalhos futuros. A síntese distingue os contrastes de perspectiva das comparações de ordem, preservação local de recuperação do original e deriva de veracidade externa. Os números retomam os resultados apresentados no capítulo de Resultados; não foram acrescentados experimentos, notas humanas ou referências. A rastreabilidade e a conferência de compilação e apresentação estão em `docs/tcc_chapter_7_evidence.md`. O capítulo ocupa quatro páginas no PDF de revisão, e o projeto completo compilou com sucesso.
+**Primeira redação implementada em 22/10/2026:** `tcc/elementos-textuais/capitulo-8.tex`, com resposta à pergunta de pesquisa, contribuições e limites do estudo e trabalhos futuros. A síntese distingue os contrastes de perspectiva das comparações de ordem, preservação local de recuperação do original e deriva de veracidade externa. Os números retomam os resultados apresentados no capítulo de Resultados; não foram acrescentados experimentos, notas humanas ou referências. A rastreabilidade e a conferência de compilação e apresentação estão em `docs/tcc_chapter_8_evidence.md`. O capítulo ocupa quatro páginas no PDF de revisão, e o projeto completo compilou com sucesso.
 
 - Responder à pergunta no alcance das seis rodadas e análises realizadas.
 - Apresentar contribuição instrumental com avaliação quantitativa/qualitativa delimitada, sem validação humana numérica ou validade geral.

@@ -22,7 +22,7 @@ Chapter 4 evidence checks and remaining provenance limits are recorded in
 `docs/tcc_chapter_4_evidence.md`. The complete working project compiled successfully
 with the desktop editor after this chapter was written on 2026-10-19.
 Results chapter evidence and reproduction instructions are recorded in
-`docs/tcc_chapter_5_evidence.md`. Reproduce its data, figures and numerical tables
+`docs/tcc_chapter_6_evidence.md`. Reproduce its data, figures and numerical tables
 with `uv run --with matplotlib python scripts/analyze_tcc_chapter_5.py`.
 Chapter 4 documents the descriptive procedures included in the thesis. Its
 overview figure is authored directly in LaTeX. Chapter 5 defines the STDI and
@@ -34,7 +34,7 @@ file and its inclusion from `main.tex`. The local main file includes Appendices 
 Chapter 7 interprets the trajectory, generator, component and affective findings,
 compares the study with iterative-generation and agent-evaluation research, and
 discusses measurement, design and generalization limits. Its evidence map and
-compilation checks are recorded in `docs/tcc_chapter_6_evidence.md`.
+compilation checks are recorded in `docs/tcc_chapter_7_evidence.md`.
 For this chapter, replace only `elementos-textuais/capitulo-7.tex` in the existing
 Overleaf project. `main.tex` already includes it; no bibliography, figure or
 formatting changes are required. Recompile after uploading the source.
@@ -42,7 +42,7 @@ Chapter 8 answers the research question, synthesizes the study's contributions
 and limits, and outlines extensions beyond the completed experimental scope.
 It uses the existing results without adding simulations or references.
 Its evidence and four-page visual review are recorded in
-`docs/tcc_chapter_7_evidence.md`. For this chapter, replace only
+`docs/tcc_chapter_8_evidence.md`. For this chapter, replace only
 `elementos-textuais/capitulo-8.tex` in Overleaf. `main.tex` already includes it;
 no bibliography, figure or formatting changes are required. Recompile after
 uploading the source. The complete project compiled successfully after writing.
