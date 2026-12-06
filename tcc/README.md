@@ -23,7 +23,7 @@ Chapter 4 evidence checks and remaining provenance limits are recorded in
 with the desktop editor after this chapter was written on 2026-10-19.
 Results chapter evidence and reproduction instructions are recorded in
 `docs/tcc_chapter_6_evidence.md`. Reproduce its data, figures and numerical tables
-with `uv run --with matplotlib python scripts/analyze_tcc_chapter_5.py`.
+with `uv run --with matplotlib python scripts/analyze_tcc_results.py`.
 Chapter 4 documents the descriptive procedures included in the thesis. Its
 overview figure is authored directly in LaTeX. Chapter 5 defines the STDI and
 describes its calculation paths. Exploratory diagnostic findings are

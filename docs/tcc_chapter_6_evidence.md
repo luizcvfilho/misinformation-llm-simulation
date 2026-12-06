@@ -7,11 +7,10 @@ structural judgment or affective rating was requested from a model during this t
 ## Reproduction
 
 ```powershell
-uv run --with matplotlib python scripts/analyze_tcc_chapter_5.py
+uv run --with matplotlib python scripts/analyze_tcc_results.py
 ```
 
-The analysis script and output directory retain their historical `chapter_5`
-names and provide the results for the current Chapter 6.
+The analysis reproduces the results presented in Chapter 6.
 
 The script uses the project's pandas, NumPy and SciPy dependencies and the
 additional Matplotlib package. It reads exactly four tree-level JSONL files in
@@ -20,7 +19,7 @@ It does not scan historical runs, news-level copies, caches or path exports.
 
 Outputs:
 
-- `output/analysis/tcc_chapter_5/`: CSV tables, case candidates, PNG previews
+- `output/analysis/tcc_results/`: CSV tables, case candidates, PNG previews
   and `manifest.json` with source hashes, versions, lexical rules and checks.
 - `tcc/figuras/chapter6/`: 13 PDF vector figures, with English chart labels.
 - `tcc/elementos-textuais/capitulo-6-tabelas.tex`: seven Portuguese numerical
@@ -91,7 +90,7 @@ replicates. Interquartile bands show article dispersion, not uncertainty of a me
 | Length, numeric-expression and structural feature associations | `feature_associations.csv`, `feature_associations_by_chain.csv` |
 | Case selection and all four versions with line references | `case_candidates.json` |
 
-All paths in this table are relative to `output/analysis/tcc_chapter_5/`.
+All paths in this table are relative to `output/analysis/tcc_results/`.
 
 Internal contradiction counts use all 1,200 generated nodes per run, across all
 four positions. Each `(run, news_id, node_id)` is counted once, so shared path
@@ -226,7 +225,7 @@ composition rather than re-evaluating model outputs.
 
 Compiled chapter PDFs are generated only for local review and are not retained
 in the repository. Visual QA and page counts from the initial chapter delivery
-are recorded in `output/analysis/tcc_chapter_5/validation.json`.
+are recorded in `output/analysis/tcc_results/validation.json`.
 The current feature-analysis revision is recorded separately under
 `feature_analysis_revision`, including checks that retained numerical results
 are unchanged and the affected thesis pages were visually reviewed.

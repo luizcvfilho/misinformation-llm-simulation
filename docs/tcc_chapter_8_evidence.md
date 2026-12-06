@@ -15,7 +15,7 @@ previous chapters and bibliography were preserved.
 
 All empirical claims refer to this study. The conclusion introduces no external
 literature claims or new citations; the literature comparison remains in Chapter 7.
-Derived filenames below are relative to `output/analysis/tcc_chapter_5/`.
+Derived filenames below are relative to `output/analysis/tcc_results/`.
 
 | Conclusion claim | Existing evidence | Interpretation boundary |
 | --- | --- | --- |

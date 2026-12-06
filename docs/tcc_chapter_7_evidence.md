@@ -10,7 +10,7 @@ The canonical institutional template and Chapters 1–6 were preserved.
 
 | Discussion topic | Existing evidence | Interpretation boundary |
 | --- | --- | --- |
-| Subtopics and relations change more than the other content components on average | Chapter 6, `sec:resultados-componentes`; `output/analysis/tcc_chapter_5/component_summary.csv` | Component scores are operational measurements, not proportions of facts lost. |
+| Subtopics and relations change more than the other content components on average | Chapter 6, `sec:resultados-componentes`; `output/analysis/tcc_results/component_summary.csv` | Component scores are operational measurements, not proportions of facts lost. |
 | Retained names and numbers can coexist with changed motives or explanations | Chapter 6, `sec:resultados-casos`; review/criminal-case and DDNN cases in `case_candidates.json` | Lexical retention does not align semantic roles or establish factuality. |
 | Low internal contradiction does not establish textual fidelity | Chapter 6 component analysis; `contradiction_summary.csv` | The 320 positive scores count rewritten versions among 7,200 unique nodes, not distinct contradictions or affected articles. |
 | Neutral retransmission can retain an already transformed message | Chapter 6 trajectory/incremental analysis and the Portuguese Gemini DDNN case | N preserves the received message; it does not perform correction against the original or external evidence. |
@@ -25,7 +25,7 @@ The canonical institutional template and Chapters 1–6 were preserved.
 | Common LLM/LLM procedure does not isolate language | Chapter 6, `sec:resultados-corpora`; Chapter 4 data descriptions | The corpora are not translations and differ in origin, format, event and length. |
 
 CSV and JSON filenames in this table are relative to
-`output/analysis/tcc_chapter_5/`. Exact source JSONL records and historical
+`output/analysis/tcc_results/`. Exact source JSONL records and historical
 version boundaries are documented in `docs/tcc_chapter_6_evidence.md`.
 All project findings are attributed to this study, not to external literature.
 
