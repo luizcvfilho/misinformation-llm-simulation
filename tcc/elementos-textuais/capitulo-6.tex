@@ -13,7 +13,7 @@ Conforme os procedimentos da Seção \ref{sec:metodos-analise}, as comparações
 
 \subsection{Afastamento em relação ao original}
 
-A Figura \ref{fig:resultados-original} apresenta $O_t$, definido na Equação \ref{eq:stdi-original}. NNNN permanece com os menores valores em todas as condições. As trajetórias iniciadas por C, P ou D apresentam afastamento já na primeira posição. NNDD acompanha NNNN até a segunda posição e se separa após a introdução de D. A coincidência dos prefixos representa a mesma saída compartilhada, e não a convergência de gerações independentes.
+A Figura \ref{fig:resultados-original} apresenta $O_t$, definido na Equação \ref{eq:stdi-original}. NNNN permanece com as menores medianas em todas as condições. As trajetórias iniciadas por C, P ou D apresentam afastamento já na primeira posição. NNDD acompanha NNNN até a segunda posição e se separa após a introdução de D. A coincidência dos prefixos representa a mesma saída compartilhada, e não a convergência de gerações independentes.
 
 \begin{figure}[htbp]
 \centering
@@ -119,7 +119,7 @@ No VAD Dual, a magnitude da mudança é calculada e normalizada separadamente po
 \end{figure}
 \FloatBlock
 
-Em DDDD, DDNN e NNDD, a valência média diminui e a ativação aumenta em todos os geradores e corpora. Em DDDD, a mudança média de valência vai de $-0,758$ a $-1,162$ em inglês e de $-0,832$ a $-1,476$ em português. A ativação nessa trajetória aumenta entre 0,794 e 1,542 em inglês e entre 0,826 e 2,022 em português. NNNN apresenta mudanças próximas de zero em comparação com essas trajetórias.
+Em DDDD, DDNN e NNDD, a valência média diminui e a ativação aumenta em todos os geradores e corpora. Em DDDD, a mudança média de valência fica entre $-1,162$ e $-0,758$ em inglês e entre $-1,476$ e $-0,832$ em português. A ativação nessa trajetória aumenta entre 0,794 e 1,542 em inglês e entre 0,826 e 2,022 em português. NNNN apresenta mudanças próximas de zero em comparação com essas trajetórias.
 
 As dimensões não se movem de maneira uniforme. Em GPT no inglês, CCCC e PPCC apresentam aumentos médios de valência de 0,098 e 0,170. No mesmo gerador e corpus, DDDD apresenta redução de 0,758. A dominância estimada também varia com a trajetória: por exemplo, em Grok no português, aumenta 0,684 em PPCC e diminui 0,064 em DDDD.
 
@@ -157,7 +157,7 @@ Além de diferir entre geradores, o desacordo varia entre trajetórias. A Figura
 \legend{Fonte: elaboração própria. Cada marcador utiliza os mesmos 50 pares.}
 \end{figure}
 
-NNNN apresenta diferenças positivas com VAD comum nos três geradores: 0,227 em GPT, 0,223 em Grok e 0,196 em Gemini. Já em DDDD, DDNN e NNDD, as diferenças são negativas em Grok e Gemini, com valores entre $-0,105$ e $-0,138$. Em GPT, permanecem positivas nessas três trajetórias, entre 0,052 e 0,089. A Figura \ref{fig:resultados-metodos-diferencas} mostra que o desacordo depende do texto produzido e da trajetória, e não se resume a um deslocamento constante entre métodos.
+NNNN apresenta diferenças positivas com VAD comum nos três geradores: 0,227 em GPT, 0,223 em Grok e 0,196 em Gemini. Já em DDDD, DDNN e NNDD, as diferenças são negativas em Grok e Gemini, com valores entre $-0,138$ e $-0,105$. Em GPT, permanecem positivas nessas três trajetórias, entre 0,052 e 0,089. A Figura \ref{fig:resultados-metodos-diferencas} mostra que o desacordo depende do texto produzido e da trajetória, e não se resume a um deslocamento constante entre métodos.
 
 \begin{figure}[htbp]
 \centering
@@ -231,4 +231,4 @@ Por fim, o desacordo entre métodos pode ser relacionado à representação inte
 
 Na quarta posição, o STDI exibido é 0,594 no Cluster e 0,070 no ramo LLM, com Dual selecionado de 0,331. A lista extraída passa de seis entidades no original para apenas ``New York'' na reescrita, embora permaneçam menções a armas, conversão e penalidades. O Cluster atribui 0,833 ao componente de entidades e 0,913 ao de relações. Parte do afastamento medido decorre, assim, da inconsistência da extração e das regras de comparação. O original e a reescrita têm redações diferentes e recebem extrações distintas. Já as versões da segunda à quarta posições são exatamente iguais entre si, com reutilização das extrações e avaliações contra o original e incremento zero nas duas últimas.
 
-O juiz LLM recebe os textos completos disponíveis junto às estruturas e atribui zero ao componente de entidades e 0,250 ao de relações. Sua justificativa identifica a passagem da legislação introduzida como parte de uma agenda à legislação proposta pela pessoa mencionada. O acesso aos textos ajuda a interpretar a menor pontuação nesse caso, sem estabelecer superioridade geral do método. A comparação mostra por que a ausência de um elemento na estrutura precisa ser conferida no texto antes de ser interpretada como perda de informação. O Capítulo \ref{ch:discussao} retoma as implicações desses resultados para a interpretação das trajetórias e o alcance do STDI.
+O juiz LLM recebe os textos completos disponíveis junto às estruturas e atribui zero ao componente de entidades e 0,250 ao de relações. Sua justificativa identifica a passagem da legislação introduzida como parte de uma agenda à legislação proposta pela pessoa mencionada. O acesso aos textos ajuda a interpretar a menor pontuação nesse caso, sem estabelecer superioridade geral do método. A comparação mostra por que a ausência de um elemento na estrutura precisa ser conferida no texto antes de ser interpretada como perda de informação.

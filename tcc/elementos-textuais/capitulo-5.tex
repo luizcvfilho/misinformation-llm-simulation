@@ -62,7 +62,7 @@ Nas relações, o núcleo semântico combina similaridades da relação completa
 
 As informações sobre quem fez uma afirmação e sobre a finalidade atribuída à ação permanecem na representação utilizada na comparação. Por exemplo, se o relato atribui ao sindicato a interpretação de que o governo adiou negociações para enfraquecer a mobilização, essa atribuição e a finalidade de enfraquecer a mobilização são preservadas. A ação base também conserva verbos cujo próprio significado é negativo, como ``recusou'' ou ``ignorou''. Quando ambas as ações são intransitivas, a ausência conjunta de objeto não é tratada como uma diferença. O alinhamento guloso dos núcleos ocorre antes dos ajustes de qualificadores.
 
-Após o alinhamento, cada par reúne uma relação do texto de referência e uma relação da reescrita. A distância semântica $d_s$ resume as diferenças de significado entre essas representações. O ajuste seguinte considera também a polaridade gramatical das ações. O indicador $\delta_p$ recebe zero quando ambas as relações são afirmativas ou ambas são negadas, e recebe um quando uma é afirmativa e a outra é negada. A distância ajustada, $d_p$, combina a distância semântica com peso 0,80 e esse indicador com peso 0,20:
+Após o alinhamento, cada par reúne uma relação do texto de referência e uma relação da reescrita. A distância semântica $d_s$ corresponde a um menos a similaridade obtida para esse par e resume as diferenças de significado entre essas representações. O ajuste seguinte considera também a polaridade gramatical das ações. O indicador $\delta_p$ recebe zero quando ambas as relações são afirmativas ou ambas são negadas, e recebe um quando uma é afirmativa e a outra é negada. A distância ajustada, $d_p$, combina a distância semântica com peso 0,80 e esse indicador com peso 0,20:
 \begin{equation}
  d_p = 0{,}80\cdot d_s + 0{,}20\cdot\delta_p.
  \label{eq:cluster-polaridade}
@@ -107,7 +107,7 @@ A conclusão do agregado exige todas as avaliações solicitadas e VAD completo.
 
 \section{COMBINAÇÃO DUAL E FONTE AFETIVA SELECIONADA}
 
-Nas rodadas inglesas, o STDI selecionado é Dual. Seja $J_{\mathrm{Cl}}$ o escore intermediário do Cluster, calculado a partir de seus componentes de conteúdo e de contradição interna pela Equação \ref{eq:stdi-contradicao}. O escore completo é
+Nas rodadas em inglês, o STDI selecionado é Dual. Seja $J_{\mathrm{Cl}}$ o escore intermediário do Cluster, calculado a partir de seus componentes de conteúdo e de contradição interna pela Equação \ref{eq:stdi-contradicao}. O escore completo é
 \begin{equation}
  \mathrm{STDI}_{\mathrm{Dual}}=
  \frac{F(J_{\mathrm{Cl}},A_{\mathrm{sel}})+\overline{F}_{\mathrm{LLM}}(A_{\mathrm{sel}})}{2},

@@ -42,7 +42,7 @@ e inspeção qualitativa dos textos.}}
 \legend{Fonte: elaboração própria.}
 \end{figure}
 
-Este capítulo apresenta os dados, a extração estrutural, os modelos, o protocolo das cadeias, a estimação afetiva e os procedimentos de avaliação. O Capítulo \ref{ch:stdi} detalha o cálculo dos escores de deriva. Os prompts completos estão no Apêndice \ref{ap:prompts}. A identificação dos dados, a localização dos registros e os procedimentos para recompor as análises estão descritos no Apêndice \ref{ap:rastreabilidade}. Os diagnósticos exploratórios que fundamentaram a escolha dos procedimentos são sintetizados na Seção \ref{sec:desenvolvimento-stdi}, separados das simulações finais.
+Os prompts completos estão no Apêndice \ref{ap:prompts}. A identificação dos dados, a localização dos registros e os procedimentos para recompor as análises estão descritos no Apêndice \ref{ap:rastreabilidade}.
 
 \section{DADOS}
 \label{sec:metodos-dados}
@@ -63,7 +63,7 @@ A seleção buscou reunir notícias sobre diferentes temas políticos, limitando
 
 Os textos disponíveis são descrições fornecidas pela coleta, e não matérias integrais: o campo de conteúdo completo da fonte estava indisponível no plano de acesso utilizado. A seleção preservou os valores dos campos originais, incluindo eventuais marcas de HTML, trechos incompletos e linguagem avaliativa dos veículos. Esses elementos integram o material efetivamente recebido pelos agentes.
 
-O corpus brasileiro foi recebido do orientador como um conjunto de publicações do Instagram. Essa documentação informa que os registros foram obtidos por downloads da Meta Content Library, ferramenta de pesquisa da Meta que permite consultar conteúdos públicos de suas plataformas \cite{metacontentlibrary}. Para este estudo, foram selecionadas legendas de publicações de contas classificadas como veículos jornalísticos nacionais no corpus recebido. A conferência dos identificadores confirmou que as 50 publicações utilizadas nas simulações estão presentes no arquivo de origem \path{data/elections_2026_source/corpus.parquet}.
+O corpus brasileiro foi recebido do orientador como um conjunto de publicações do Instagram. Segundo a documentação que acompanha esse conjunto, os registros foram obtidos por downloads da Meta Content Library, ferramenta de pesquisa da Meta que permite consultar conteúdos públicos de suas plataformas \cite{metacontentlibrary}. Para este estudo, foram selecionadas legendas de publicações de contas classificadas como veículos jornalísticos nacionais no corpus recebido. A conferência dos identificadores confirmou que as 50 publicações utilizadas nas simulações estão presentes no arquivo de origem \path{data/elections_2026_source/corpus.parquet}.
 
 O recorte em português corresponde às primeiras 50 entradas, em ordem, de \path{data/elections_2026/simulation_news_100_cleaned.csv}. O arquivo contém 100 legendas selecionadas de publicações de veículos jornalísticos. Os registros preservam o identificador da publicação, a conta de origem, a data, o caminho do corpus de procedência e os campos de seleção \path{selection_rank}, \path{topic}, \path{event}, \path{reason} e \path{watch}. Esses campos documentam a ordenação, o assunto e os aspectos que motivaram a inclusão.
 
@@ -117,12 +117,12 @@ A contradição interna descreve incompatibilidades no próprio texto, com escor
 
 O enquadramento narrativo resume a forma predominante de apresentação do relato, quando identificável. No exemplo, a extração registrou a associação entre a proposta de habilitação e a discussão da responsabilização criminal de adolescentes. Esse campo descreve como o assunto é situado no relato. Na comparação por um modelo de linguagem, ele acompanha os textos completos como contexto, mas não recebe um componente ou peso próprio na fórmula do STDI. Tipo de asserção, opiniões e demais qualificadores tampouco recebem, cada um, um peso autônomo: sua utilização depende do procedimento de comparação. Isso impede interpretar o índice como uma soma de todos os campos extraídos.
 
-Estruturas já extraídas podem ser reutilizadas quando os textos e as configurações são compatíveis.
+Estruturas já extraídas podem ser reutilizadas quando os textos e as configurações são compatíveis. Esse mecanismo de armazenamento e reutilização de resultados é denominado \textit{cache}.
 
 \section{MODELOS, AGENTES E PERSPECTIVAS}
 \label{sec:metodos-modelos}
 
-Cada corpus foi processado por três geradores: \path{gpt-6-luna}, \path{grok-build-0.1} e \path{gemini-3.5-flash-lite}, identificados nos registros pelos provedores \path{chatgpt}, \path{grok} e \path{gemini}, respectivamente. Cada rodada utiliza um único gerador em todos os seus nós.
+Cada corpus foi processado por três geradores: \path{gpt-6-luna}, \path{grok-build-0.1} e \path{gemini-3.5-flash-lite}, identificados nos registros pelos provedores \path{chatgpt}, \path{grok} e \path{gemini}, respectivamente. Cada rodada utiliza um único gerador em todas as suas reescritas.
 
 Os geradores produzem as reescritas, que são posteriormente submetidas à mensuração das mudanças com as estruturas descritas na Seção \ref{sec:metodos-extracao}. A \emph{avaliação estrutural} utiliza um par de textos para atribuir escores às mudanças de conteúdo e à contradição interna do texto reescrito. A estimação afetiva atribui a cada texto notas de valência, ativação e dominância (VAD), a partir das quais se calcula a mudança de tom entre versões.
 
@@ -154,7 +154,7 @@ Português & \path{gemini-3.5-flash-lite} & LLM & LLM \\
 
 Em todas as rodadas, o modelo \path{gpt-6-luna}, pelo provedor \path{chatgpt}, realiza a extração estrutural, a avaliação estrutural por LLM e a estimação VAD por LLM. A escolha desse modelo como avaliador comum às seis rodadas foi motivada pelo custo das avaliações. Nas rodadas em inglês, a mensuração também utiliza os modelos de embeddings e de VAD baseado em BERT descritos acima, executados localmente. Nas rodadas em português, os componentes estruturais são avaliados pelo procedimento LLM, e o tom afetivo é estimado apenas pelo LLM.
 
-Na reescrita, o sistema solicita temperatura 0,8 para Grok e Gemini. Para identificadores da família GPT-6, o adaptador de requisições omite esse parâmetro. A proveniência da extração e do avaliador estrutural registra temperatura solicitada de 0,1 e temperatura enviada ausente para \path{gpt-6-luna}. Os identificadores de API e as respostas preservadas caracterizam os modelos utilizados.
+A temperatura é um parâmetro de geração associado à variabilidade das respostas. Na reescrita, o sistema solicita temperatura 0,8 para Grok e Gemini. Para identificadores da família GPT-6, o adaptador de requisições omite esse parâmetro. Na extração e na avaliação estrutural, os registros indicam temperatura solicitada de 0,1, mas esse parâmetro também é omitido das requisições a \path{gpt-6-luna}. Os identificadores de API e as respostas preservadas caracterizam os modelos utilizados.
 
 Para cada operação de reescrita, o gerador é condicionado por uma instrução de perspectiva que define o agente nessa passagem. O Quadro \ref{quad:perspectivas-finais} sintetiza as quatro perspectivas presentes no desenho final.
 
@@ -182,7 +182,7 @@ A perspectiva N funciona como referência operacional de retransmissão. Sua ins
 
 As seis rodadas adotam um protocolo de retransmissão interpretativa, no qual cada agente interpreta a mensagem recebida segundo a perspectiva atribuída e produz o relato que transmitiria ao agente seguinte. A adoção desse protocolo no desenvolvimento do projeto foi discutida na Seção \ref{sec:consolidacao-cadeias}.
 
-Cada nó recebe apenas o texto produzido por seu pai, a perspectiva atribuída e a instrução de idioma. Na primeira posição, o texto recebido é a entrada do corpus. Nas posições seguintes, o agente não recebe a notícia original como contexto adicional, o título separado ou o histórico completo da cadeia. Não há acesso a fontes externas para reconstruir informações omitidas.
+Na representação em árvore, cada reescrita corresponde a um nó, e a raiz representa a notícia original. O pai de um nó é a versão que lhe fornece a mensagem de entrada. Cada agente recebe apenas esse texto, a perspectiva atribuída e a instrução de idioma. Na primeira posição, o texto recebido é a entrada do corpus. Nas posições seguintes, o agente não recebe a notícia original como contexto adicional, o título separado ou o histórico completo da cadeia. Não há acesso a fontes externas para reconstruir informações omitidas.
 
 O protocolo admite seleção de alegações, omissão de contexto e qualificadores, mudança de foco e interpretação de causas, intenções, responsabilidades e consequências compatíveis com a perspectiva. Nomes, números, datas e citações diretas mantidos na saída devem corresponder à mensagem recebida. A instrução restringe a invenção de detalhes concretos. Para N, uma instrução adicional restringe as permissões interpretativas e solicita a preservação do relato.
 
@@ -211,14 +211,14 @@ Cada árvore exige duas operações no prefixo e duas em cada ramo, totalizando 
 
 CCPP e PPCC mantêm a composição de duas perspectivas C e duas P, mas alteram suas posições e a perspectiva final. O mesmo ocorre com DDNN e NNDD. Esses contrastes descrevem diferenças entre ordenações completas, sem isolar um efeito da ordem independente da posição ou do último agente. Já os contrastes CCCC/CCPP, PPPP/PPCC, DDDD/DDNN e NNNN/NNDD compartilham exatamente o prefixo gerado, permitindo observar a continuação de uma mesma mensagem sob perspectivas distintas.
 
-Todos os 7.200 nós únicos apresentam reescrita concluída e STDI selecionado válido nas comparações com o original e com o pai efetivo. A reutilização de resultados não constitui uma repetição independente. Os procedimentos de persistência e retomada estão documentados no Apêndice \ref{ap:rastreabilidade}.
+Todos os 7.200 nós únicos apresentam reescrita concluída e STDI calculado com os componentes exigidos pela configuração selecionada, tanto em relação ao original quanto ao texto recebido do antecessor. A reutilização de resultados não constitui uma repetição independente. Os procedimentos de persistência e retomada estão documentados no Apêndice \ref{ap:rastreabilidade}.
 
 \section{ANÁLISE DE VALÊNCIA, ATIVAÇÃO E DOMINÂNCIA}
 \label{sec:metodos-vad}
 
-Cada texto recebe três valores na escala nominal de um a cinco: valência, relativa à avaliação agradável ou desagradável expressa; ativação, relativa à intensidade do tom; e dominância, relativa à agência ou ao controle emocional expresso. A fundamentação dimensional foi discutida na Seção \ref{sec:representacao-afetiva}.
+Cada texto recebe três valores na escala de referência de um a cinco: valência, relativa à avaliação agradável ou desagradável expressa; ativação, relativa à intensidade do tom; e dominância, relativa à agência ou ao controle emocional expresso. A fundamentação dimensional foi discutida na Seção \ref{sec:representacao-afetiva}.
 
-O estimador neural \path{RobroKools/vad-bert} é documentado como BERT ajustado para regressão das três dimensões em inglês \cite{robrokoolsvadbert}. A implementação executa inferência local, com modelo em modo de avaliação, preenchimento por lote e truncamento em 512 tokens WordPiece. O LLM recebe o texto completo segundo seu \textit{prompt}. Por isso, diferenças entre estimadores também podem envolver a extensão efetivamente processada. O identificador do modelo e os escores produzidos estão preservados nos resultados finais.
+O estimador neural \path{RobroKools/vad-bert} é documentado como BERT ajustado para regressão das três dimensões em inglês \cite{robrokoolsvadbert}. A inferência é executada localmente e utiliza até 512 tokens WordPiece por texto, unidades que podem corresponder a palavras ou partes delas. Textos que excedem esse limite são cortados para essa avaliação. O LLM recebe o texto completo segundo seu \textit{prompt}. Por isso, diferenças entre estimadores também podem envolver a extensão efetivamente processada. O identificador do modelo e os escores produzidos estão preservados nos resultados finais.
 
 O VAD por LLM utiliza \path{gpt-6-luna} com o \textit{prompt} \path{llm_vad_expressed_tone_v2}, reproduzido na seção de estimação afetiva do Apêndice \ref{ap:prompts}. O avaliador recebe um único texto, sem seu par, título separado, perspectiva ou escore BERT. A instrução solicita o tom expresso pelo narrador, incluindo avaliações implícitas apoiadas na redação, e diferencia esse tom das emoções relatadas de personagens.
 
@@ -234,12 +234,12 @@ A amplitude teórica quatro normaliza a diferença absoluta da escala de um a ci
  A_m(x,y)=\frac{a_{m,V}(x,y)+a_{m,A}(x,y)+a_{m,D}(x,y)}{3}.
  \label{eq:vad-estimador}
 \end{equation}
-Nas rodadas inglesas, seleciona-se
+Nas rodadas em inglês, seleciona-se
 \begin{equation}
  A_{\mathrm{Dual}}=\frac{A_{\mathrm{BERT}}+A_{\mathrm{LLM}}}{2}.
  \label{eq:vad-dual}
 \end{equation}
-Promediam-se as derivas normalizadas, e não os vetores brutos antes de calcular a distância. Dessa forma, mudanças de sinais opostos estimadas pelos dois métodos não se anulam. Não há um vetor VAD bruto Dual. Nas rodadas brasileiras, $A_{\mathrm{sel}}=A_{\mathrm{LLM}}$.
+Promediam-se as derivas normalizadas, e não os vetores brutos antes de calcular a distância. Dessa forma, mudanças de sinais opostos estimadas pelos dois métodos não se anulam. Não há um vetor VAD bruto Dual. Nas rodadas em português, $A_{\mathrm{sel}}=A_{\mathrm{LLM}}$.
 
 Dimensões ausentes permanecem indisponíveis, e o VAD Dual exige ambos os estimadores completos. Para interpretar a direção afetiva, consideram-se os valores e as diferenças com sinal, pois o componente do STDI usa magnitudes absolutas. NRC e MEmoLon integram os diagnósticos de escolha discutidos no Capítulo \ref{ch:evolucao}, mas não entram no cálculo das rodadas finais.
 
@@ -248,7 +248,7 @@ Dimensões ausentes permanecem indisponíveis, e o VAD Dual exige ambos os estim
 
 A análise organiza os escores por corpus, gerador, entrada, árvore, trajetória e posição, distinguindo afastamento do original, incremento e componentes. As diferenças entre trajetórias e geradores são calculadas sobre versões derivadas da mesma notícia, antes da agregação. As 50 entradas de cada corpus são as unidades de pareamento, embora coberturas relacionadas de um mesmo evento possam introduzir dependência entre entradas.
 
-Examinam-se trajetórias homogêneas, continuações de um prefixo comum e inversões de composição entre C e P ou entre D e N, com NNNN como referência de retransmissão com alterações mínimas. Há uma trajetória observada por entrada e configuração. Os prefixos compartilhados, identificados na Tabela \ref{tab:arvores-finais}, não são contados novamente como gerações independentes. As avaliações repetidas incidem sobre textos já gerados.
+Examinam-se trajetórias homogêneas, continuações de um prefixo comum e inversões de ordem entre sequências com a mesma composição de C e P ou de D e N, com NNNN como referência de retransmissão com alterações mínimas. Há uma trajetória observada por entrada e configuração. Os prefixos compartilhados, identificados na Tabela \ref{tab:arvores-finais}, não são contados novamente como gerações independentes. As avaliações repetidas incidem sobre textos já gerados.
 
 No corpus inglês, os procedimentos Cluster e LLM são comparados de duas formas. A primeira utiliza os resultados individuais preservados, nos quais o escore Cluster incorpora a mudança afetiva estimada por BERT, e o escore LLM incorpora a mudança afetiva estimada pelo LLM. A segunda utiliza os dois escores calculados com a mesma mudança afetiva, obtida pelo VAD Dual. Essa segunda comparação permite examinar as diferenças entre os procedimentos estruturais mantendo a mesma medida afetiva de entrada. Como o acréscimo afetivo depende do escore estrutural anterior, uma mesma medida VAD não implica acréscimos numericamente iguais aos dois escores. Utilizam-se diferenças pareadas, diferenças absolutas e correlações descritivas de Spearman, com identificação da trajetória.
 

@@ -82,7 +82,7 @@ Textos fictícios com contextos contrastantes & 20 & 0,05450 & 0,06250 \\
 
 O LLM estimou mudanças médias maiores nos dois grupos, sobretudo nas reescritas das simulações. Esse resultado mostrou que os dois métodos produziam descrições diferentes da transformação afetiva dos mesmos textos. Não havia notas humanas independentes para determinar qual estimativa era mais adequada, de modo que uma mudança medida maior não demonstrava maior acurácia. O teste utilizou uma versão inicial do prompt de avaliação afetiva, posteriormente revisada para as rodadas finais.
 
-Esse percurso levou à adoção de VAD por LLM em português e à manutenção de BERT e LLM no modo Dual em inglês. A escolha afetiva permaneceu independente da seleção do comparador estrutural: o STDI combina Cluster e LLM em inglês e utiliza o caminho LLM em português. As regras de cálculo do STDI para essas configurações são apresentadas no Capítulo \ref{ch:stdi}.
+Esse percurso levou à adoção de VAD por LLM em português e, em inglês, à combinação por média das mudanças afetivas normalizadas estimadas por BERT e LLM, denominada VAD Dual. A escolha afetiva permaneceu independente da seleção do comparador estrutural: em inglês, o STDI Dual combina por média os escores de Cluster e LLM calculados com a mesma medida afetiva. Em português, utiliza-se apenas o procedimento LLM. As regras de cálculo dessas combinações são apresentadas no Capítulo \ref{ch:stdi}.
 
 \section{CONSOLIDAÇÃO DAS CADEIAS DE REESCRITA}
 \label{sec:consolidacao-cadeias}
