@@ -58,11 +58,47 @@ Como exemplo hipotético, considere que o original contenha os subtópicos saúd
 \]
 Os valores são apenas ilustrativos. O exemplo mostra que a ausência de um subtópico entra no cálculo mesmo quando os demais encontram correspondências semelhantes. Para entidades, aplica-se o mesmo procedimento. Quando ambas as listas estão vazias, atribui-se deriva zero. Quando apenas uma está vazia, atribui-se deriva um.
 
-Nas relações, o núcleo semântico combina similaridades da relação completa, do sujeito, da ação e do objeto, com pesos 0,45, 0,25, 0,15 e 0,15. Para calcular essas similaridades, utiliza-se a ação base: a descrição da ação sem a negação explícita e sem o trecho de duração já registrado em campo próprio. Como exemplo didático, ``não adiou as negociações por dois dias'' fornece a ação base ``adiou as negociações'', enquanto a polaridade permanece negada e a duração permanece registrada como dois dias. Essas características são consideradas posteriormente pelos ajustes de polaridade e de valores numéricos.
+Nas relações, o núcleo semântico combina a similaridade da relação completa com as similaridades de sujeito, ação e objeto. Para um par de relações com objeto preenchido, calcula-se
+\begin{equation}
+ s_{\text{núcleo}} =
+ 0{,}45\,s_{\text{completa}} +
+ 0{,}25\,s_{\text{sujeito}} +
+ 0{,}15\,s_{\text{ação}} +
+ 0{,}15\,s_{\text{objeto}}.
+ \label{eq:cluster-similaridade}
+\end{equation}
+Cada termo à direita representa a similaridade entre os campos correspondentes das duas relações. Na representação da relação completa e na comparação da ação, utiliza-se a ação base: a descrição da ação sem a negação explícita e sem o trecho de duração já registrado em campo próprio.
 
-As informações sobre quem fez uma afirmação e sobre a finalidade atribuída à ação permanecem na representação utilizada na comparação. Por exemplo, se o relato atribui ao sindicato a interpretação de que o governo adiou negociações para enfraquecer a mobilização, essa atribuição e a finalidade de enfraquecer a mobilização são preservadas. A ação base também conserva verbos cujo próprio significado é negativo, como ``recusou'' ou ``ignorou''. Quando ambas as ações são intransitivas, a ausência conjunta de objeto não é tratada como uma diferença. O alinhamento guloso dos núcleos ocorre antes dos ajustes de qualificadores.
+Como exemplo didático, ``não adiou as negociações por dois dias'' fornece a ação base ``adiou as negociações'', enquanto a polaridade permanece negada e a duração permanece registrada como dois dias. Essas características são consideradas posteriormente pelos ajustes de polaridade e de valores numéricos.
 
-Após o alinhamento, cada par reúne uma relação do texto de referência e uma relação da reescrita. A distância semântica $d_s$ corresponde a um menos a similaridade obtida para esse par e resume as diferenças de significado entre essas representações. O ajuste seguinte considera também a polaridade gramatical das ações. O indicador $\delta_p$ recebe zero quando ambas as relações são afirmativas ou ambas são negadas, e recebe um quando uma é afirmativa e a outra é negada. A distância ajustada, $d_p$, combina a distância semântica com peso 0,80 e esse indicador com peso 0,20:
+As informações sobre quem fez uma afirmação e sobre a finalidade atribuída à ação permanecem na representação utilizada na comparação. Por exemplo, se o relato atribui ao sindicato a interpretação de que o governo adiou negociações para enfraquecer a mobilização, essa atribuição e a finalidade de enfraquecer a mobilização são preservadas. A ação base também conserva verbos cujo próprio significado é negativo, como ``recusou'' ou ``ignorou''.
+
+Quando ambas as ações são intransitivas, a ausência conjunta de objeto não é tratada como uma diferença. O alinhamento guloso dos núcleos ocorre antes dos ajustes de qualificadores. Cada par alinhado reúne uma relação do texto de referência e uma relação da reescrita. A distância semântica $d_s$ resume as diferenças de significado entre essas representações e corresponde a
+\begin{equation}
+ d_s = 1-s_{\text{núcleo}}.
+ \label{eq:cluster-distancia-semantica}
+\end{equation}
+
+Com valores inteiramente ilustrativos para as quatro similaridades, o cálculo poderia ser
+\[
+\begin{aligned}
+ s_{\text{núcleo}}
+ &= 0{,}45(0{,}80)+0{,}25(1{,}00)+0{,}15(0{,}60)+0{,}15(0{,}90)\\
+ &= 0{,}835,\\
+ d_s &= 1-0{,}835 = 0{,}165.
+\end{aligned}
+\]
+
+O ajuste seguinte considera a polaridade gramatical das ações. Define-se o indicador
+\begin{equation}
+ \delta_p =
+ \begin{cases}
+  0, & \text{se as duas relações têm a mesma polaridade},\\
+  1, & \text{se uma é afirmativa e a outra é negada}.
+ \end{cases}
+ \label{eq:cluster-indicador-polaridade}
+\end{equation}
+A distância ajustada $d_p$ combina a distância semântica e esse indicador pela expressão
 \begin{equation}
  d_p = 0{,}80\cdot d_s + 0{,}20\cdot\delta_p.
  \label{eq:cluster-polaridade}
