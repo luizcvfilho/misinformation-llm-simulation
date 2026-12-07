@@ -36,7 +36,7 @@ $O_t$ descreve o afastamento da referência inicial, enquanto $I_t$ descreve a m
 
 A comparação por similaridade cosseno utiliza as representações numéricas já descritas na Seção \ref{sec:metodos-modelos}. Sentence-BERT fundamenta a representação de sentenças \cite{reimers2019sbert}, e MiniLM fundamenta a família do encoder utilizado \cite{wang2020minilm}. As regras de alinhamento e de agregação descritas a seguir pertencem à implementação deste estudo.
 
-Nesse caminho, os quatro componentes de conteúdo são calculados pelas comparações descritas a seguir. O componente $K$, por sua vez, utiliza o escore de contradição interna atribuído pelo LLM durante a extração do texto comparado, sem ser calculado pela similaridade dos embeddings.
+Nesse caminho, os quatro componentes de conteúdo são calculados pelas comparações descritas a seguir. O componente $K$, por sua vez, utiliza o escore de contradição interna atribuído pelo LLM durante a extração do texto comparado, sem ser calculado pela similaridade dos embeddings. O Cluster reutiliza essa nota, sem realizar uma nova avaliação da contradição interna do texto.
 
 Neste cálculo, o termo \emph{expressões} designa os conteúdos textuais dos campos de tema, subtópicos, entidades, relações e ações. Uma expressão pode ser uma palavra, um nome composto ou uma frase. Por exemplo, uma entidade como ``Carteira Nacional de Habilitação (CNH)'' constitui uma única expressão, embora contenha várias palavras. Para representar uma relação, o sistema reúne os valores de sujeito, ação e objeto em uma sequência textual. O conteúdo do campo de ação também é considerado separadamente.
 
@@ -127,6 +127,10 @@ Datas completas e identificadores são comparados por igualdade, sem variação 
 \section{CAMINHO LLM E AVALIAÇÕES REPETIDAS}
 
 O avaliador estrutural LLM recebe os dois textos completos e suas estruturas, com o prompt \path{structured_judge_v5}. Os metadados técnicos da extração, como o modelo utilizado e a versão do prompt, são preservados nos registros, mas não são enviados ao avaliador LLM como parte das estruturas. Os demais campos estruturais permanecem disponíveis. O avaliador não recebe os escores do Cluster, as notas das outras avaliações ou o rótulo da perspectiva e deve resolver divergências entre estruturas e textos com base nos textos. Não se solicita consulta a evidências externas.
+
+A avaliação estrutural por LLM constitui uma etapa adicional à extração. Nela, o avaliador atribui uma nota de contradição interna à reescrita, e o cálculo utiliza essa nota, em vez de reutilizar diretamente o campo produzido pelo extrator. Nos dois caminhos, o componente descreve incompatibilidades dentro da reescrita e é incorporado ao STDI pela mesma Equação \ref{eq:stdi-contradicao}.
+
+O acesso aos textos completos também permite confrontar os campos extraídos com o conteúdo efetivamente preservado. Por exemplo, uma entidade presente na reescrita, mas omitida da estrutura, pode ser reconhecida pelo avaliador ao ler o texto. Essa etapa pode atenuar o efeito de inconsistências da extração sobre os escores, mas o julgamento continua sujeito a erros do modelo e não constitui uma validação independente.
 
 Para cada um dos cinco componentes estruturais, o \textit{prompt} admite $0$, $0{,}25$, $0{,}5$, $0{,}75$ ou $1$, acompanhados de justificativas. Nos componentes de conteúdo, os níveis representam equivalência, mudança leve de ênfase ou especificidade, mudança relevante no mesmo contexto, mudança forte e diferença essencial. Para contradição interna, representam ausência, tensão periférica, contradição parcial, contradição forte em alegação importante e contradição central. A avaliação de relações já considera papéis, causalidade, atribuições, negação, números e omissões. Os ajustes numéricos e de polaridade do Cluster não são aplicados novamente ao escore LLM.
 
